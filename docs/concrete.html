@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Concrete Calculator: Slabs, Footings &amp; Post Holes — DIY Project Calculators</title>
   <meta name="description" content="Calculate concrete volume in cubic yards and bags of 80 lb, 60 lb, or 50 lb mix for slabs, footings, and post holes." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/concrete.html" />
   <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Concrete Calculator: Slabs, Footings & Post Holes", "url": "https://welles-carbert.github.io/DIY-calc/concrete.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <header class="site-header">
@@ -77,13 +79,15 @@
           <div>
             <label for="c-bag">Bag size</label>
             <select id="c-bag" onchange="onBagChange()">
-              <option value="0.60">80 lb bag (~0.60 ft³)</option>
-              <option value="0.45">60 lb bag (~0.45 ft³)</option>
-              <option value="0.375">50 lb bag (~0.375 ft³)</option>
+              <option value="0.60">80 lb bag (0.60 ft³ / 17 L)</option>
+              <option value="0.675">90 lb bag (0.675 ft³ / 19.1 L)</option>
+              <option value="0.45">60 lb bag (0.45 ft³ / 12.7 L)</option>
+              <option value="0.375">50 lb bag (0.375 ft³ / 10.6 L)</option>
+              <option value="0.30">40 lb bag (0.30 ft³ / 8.5 L)</option>
             </select>
           </div>
           <div>
-            <label for="c-yield">Bag yield (ft³ / bag)</label>
+            <label for="c-yield">Bag yield (ft³ per bag, from the label)</label>
             <input type="number" id="c-yield" value="0.60" step="0.025" min="0.1" oninput="updateConc()" />
           </div>
           <div>
@@ -101,8 +105,8 @@
       </div>
     </div>
 
-    <!-- AD SPOT -->
-    <div class="ad-spot">AD SPOT — Between calculator and explainer</div>
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
 
     <article>
       <h2>How to measure a slab, footing, or post hole</h2>
@@ -114,54 +118,53 @@
       </ol>
 
       <h2>The math in plain words (with a 10×10 slab example)</h2>
-      <p>Multiply Length × Width × Thickness (converting inches of thickness into feet by dividing by 12) to get cubic feet. Add 5% to 10% for uneven ground. Divide cubic feet by 27 to get cubic yards, or divide cubic feet by the bag yield on the label (0.60 ft³ for an 80 lb bag, 0.45 ft³ for a 60 lb bag) to get your bag count.</p>
+      <p>Multiply Length × Width × Thickness (converting inches of thickness into feet by dividing by 12) to get cubic feet. Add 5% to 10% for uneven ground. Divide cubic feet by 27 to get cubic yards, or divide cubic feet by the bag yield on the label (0.60 ft³ for an 80 lb bag, 0.45 ft³ for a 60 lb bag) to get your bag count. For post holes, the volume is π × radius² × depth for each hole. The calculator does not subtract the post itself, which leaves you a small buffer.</p>
       <div class="worked-example">
         <strong>Worked example (10×10 ft slab, 4 inches thick):</strong> 10 × 10 × (4 ÷ 12) = 33.33 cubic feet. With a 5% subgrade buffer = 35.0 cubic feet (<strong>1.30 cubic yards</strong>). Divided by 0.60 ft³ per 80 lb bag = 58.3, which rounds up to <strong>59 bags</strong>.
       </div>
 
-      <!-- AD SPOT -->
-      <div class="ad-spot">AD SPOT — Between explainer sections</div>
+      <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+      <div class="ad-spot"></div>
 
       <h2>What changes the answer (and when ready-mix beats bags)</h2>
-      <p>Standard 80 lb bags yield 0.60 ft³ (45 bags per cubic yard), 60 lb bags yield 0.45 ft³ (60 bags per cubic yard), and 50 lb bags yield 0.375 ft³ (72 bags per cubic yard) — check the bag label for high-strength or lightweight specialty mixes. Once your pour exceeds <strong>1.5 cubic yards (65+ bags of 80 lb concrete)</strong>, mixing by hand risks cold joints as earlier batches stiffen, so ordering a ready-mix truck or volumetric mobile mixer makes much more sense.</p>
+      <p>Per the <a href="https://www.quikrete.com/PDFs/DATA_SHEET-Concrete%20Mix%201101.pdf" rel="noopener" target="_blank">Quikrete Concrete Mix data sheet</a>, an 80 lb bag yields about 0.60 ft³ (45 bags per cubic yard), a 60 lb bag about 0.45 ft³ (60 per yard) and a 50 lb bag about 0.375 ft³ (72 per yard). High-strength, fast-setting and other brands can differ, so check your bag. As a rule of thumb, once a pour passes about <strong>1.5 cubic yards (about 68 bags of 80 lb mix)</strong>, mixing by hand gets slow enough that earlier batches can stiffen before you finish, which leaves weak seams called cold joints. That is the point to price a ready-mix delivery.</p>
 
       <h2>Common mistakes</h2>
       <ul>
-        <li><strong>Overloading a pickup or SUV:</strong> Thirty 80 lb bags weigh 2,400 lbs—make two trips or arrange store delivery.</li>
+        <li><strong>Overloading a pickup or SUV:</strong> Thirty 80 lb bags weigh 2,400 lbs, so make two trips or arrange store delivery.</li>
         <li><strong>Adding extra hose water:</strong> Soupy concrete is easy to push around but loses strength and flakes after one freeze-thaw winter.</li>
       </ul>
 
       <h2>Frequently asked questions</h2>
-      <h3>How many 80 lb bags are on a pallet?</h3>
-      <p>Most big-box pallets hold 42 bags of 80 lb mix (3,360 lbs, or 0.93 cubic yards).</p>
       <h3>How thick should a backyard patio or shed slab be?</h3>
-      <p>Four inches over compacted gravel for foot traffic and garden sheds; 5 to 6 inches with rebar or wire mesh for vehicles or hot tubs.</p>
+      <p>Four inches over compacted gravel is the common choice for walkways, patios and small sheds. Driveways, hot tubs and anything heavy usually call for a thicker slab with reinforcement. Check your local building code before you pour anything structural.</p>
+      <p class="sources">Sources: bag yields from the <a href="https://www.quikrete.com/PDFs/DATA_SHEET-Concrete%20Mix%201101.pdf" rel="noopener" target="_blank">Quikrete Concrete Mix data sheet</a>. The 1.5 cubic yard ready-mix point is a rule of thumb, not a standard.</p>
     </article>
 
     <section style="margin-top:2.5rem;">
       <h2>What you'll need</h2>
       <!-- AFFILIATE LINK DISCLOSURE BOX -->
       <div class="disclosure-box">
-        <strong>Disclosure:</strong> Some links below are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. Free or on-hand options are listed first.
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
       </div>
       <ul class="tool-list">
         <li class="tool-item">
-          <div><strong>1. Straight 2×4 screed board &amp; old push broom (Free / on-hand first)</strong> — Strikes the wet slab level across the forms and leaves a non-slip broom texture.</div>
+          <div><strong>1. Straight 2×4 screed board &amp; old push broom (free, likely already on hand).</strong> Strikes the wet slab level across the forms and leaves a non-slip broom texture.</div>
         </li>
         <li class="tool-item">
-          <div><strong>2. Heavy-duty poly concrete mixing tub &amp; mortar hoe</strong> — Much easier on your back than tipping a deep wheelbarrow for 1 to 15 bag jobs.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=heavy+duty+concrete+mixing+tub+and+mortar+hoe" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>2. Heavy-duty poly concrete mixing tub &amp; mortar hoe.</strong> Much easier on your back than tipping a deep wheelbarrow for 1 to 15 bag jobs.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=heavy+duty+concrete+mixing+tub+and+mortar+hoe" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
         <li class="tool-item">
-          <div><strong>3. Magnesium hand float &amp; stainless concrete edger</strong> — Brings paste to the top smoothly and rounds slab edges so they do not chip.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=magnesium+concrete+hand+float+and+edger+set" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>3. Magnesium hand float &amp; stainless concrete edger.</strong> Brings paste to the top smoothly and rounds slab edges so they do not chip.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=magnesium+concrete+hand+float+and+edger+set" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
         <li class="tool-item">
-          <div><strong>4. 4-foot box beam level</strong> — Sets a 1/8-inch-per-foot drainage slope away from buildings.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=48+inch+box+level+masonry" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>4. 4-foot box beam level.</strong> Checks that the slab slopes slightly so water drains away from the house.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=48+inch+box+level+masonry" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
       </ul>
     </section>
@@ -173,14 +176,22 @@
       <div class="footer-links">
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // All math runs in cubic feet. Metric inputs are converted in. Bag yield is always ft³ per bag (as printed on US bags).
+    var FT_PER_M = 3.28084, CM_PER_IN = 2.54, CUFT_PER_M3 = 35.3147;
     var concUnit = 'imperial';
+    function num(id, fallback) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isFinite(v) && v >= 0 ? v : fallback;
+    }
+    function setVal(id, v, d) { document.getElementById(id).value = +v.toFixed(d); }
+    function ceilSafe(x) { return Math.ceil(x - 1e-9); }
     function onShapeChange() {
       var s = document.getElementById('c-shape').value;
       document.getElementById('row-box').style.display = s === 'holes' ? 'none' : 'grid';
@@ -193,43 +204,45 @@
     }
     function setConcUnit(u) {
       if (u === concUnit) return;
+      var toM = u === 'metric';
+      ['c-len', 'c-wid'].forEach(function (id) { var v = num(id, 0); setVal(id, toM ? v / FT_PER_M : v * FT_PER_M, 2); });
+      ['c-dep', 'c-diam', 'c-hdep'].forEach(function (id) { var v = num(id, 0); setVal(id, toM ? v * CM_PER_IN : v / CM_PER_IN, 1); });
       concUnit = u;
-      document.getElementById('btn-imp').className = u === 'imperial' ? 'active' : '';
-      document.getElementById('btn-met').className = u === 'metric' ? 'active' : '';
-      var spans = document.querySelectorAll('.u-len');
-      for (var i = 0; i < spans.length; i++) spans[i].textContent = u === 'imperial' ? 'ft' : 'm';
-      var sm = document.querySelectorAll('.u-sm');
-      for (var j = 0; j < sm.length; j++) sm[j].textContent = u === 'imperial' ? 'inches' : 'cm';
+      document.getElementById('btn-imp').className = toM ? '' : 'active';
+      document.getElementById('btn-met').className = toM ? 'active' : '';
+      document.querySelectorAll('.u-len').forEach(function (el) { el.textContent = toM ? 'm' : 'ft'; });
+      document.querySelectorAll('.u-sm').forEach(function (el) { el.textContent = toM ? 'cm' : 'inches'; });
       updateConc();
     }
     function updateConc() {
+      var metric = concUnit === 'metric';
       var s = document.getElementById('c-shape').value;
-      var waste = parseFloat(document.getElementById('c-waste').value) || 0;
-      var yld = parseFloat(document.getElementById('c-yield').value) || 0.6;
+      var waste = num('c-waste', 0);
+      var yld = num('c-yield', 0);
+      var smallToFt = metric ? 1 / (CM_PER_IN * 12) : 1 / 12; // cm or inches -> ft
       var cuFt = 0;
       if (s !== 'holes') {
-        var l = parseFloat(document.getElementById('c-len').value) || 0;
-        var w = parseFloat(document.getElementById('c-wid').value) || 0;
-        var d = parseFloat(document.getElementById('c-dep').value) || 0;
-        cuFt = concUnit === 'imperial' ? (l * w * (d / 12)) : (l * w * (d / 100) * 35.3147);
+        var lenToFt = metric ? FT_PER_M : 1;
+        cuFt = num('c-len', 0) * lenToFt * num('c-wid', 0) * lenToFt * num('c-dep', 0) * smallToFt;
       } else {
-        var diam = parseFloat(document.getElementById('c-diam').value) || 0;
-        var hdep = parseFloat(document.getElementById('c-hdep').value) || 0;
-        var cnt = parseInt(document.getElementById('c-cnt').value, 10) || 1;
-        if (concUnit === 'imperial') {
-          var r = (diam / 2) / 12;
-          cuFt = Math.PI * r * r * (hdep / 12) * cnt;
-        } else {
-          var rm = (diam / 2) / 100;
-          cuFt = Math.PI * rm * rm * (hdep / 100) * cnt * 35.3147;
-        }
+        var r = num('c-diam', 0) * smallToFt / 2;
+        cuFt = Math.PI * r * r * num('c-hdep', 0) * smallToFt * Math.floor(num('c-cnt', 0));
       }
       var totalCuFt = cuFt * (1 + waste / 100);
       var cuYd = totalCuFt / 27;
-      var bags = Math.ceil(totalCuFt / yld);
-      document.getElementById('c-out-bags').textContent = bags + (bags === 1 ? ' bag' : ' bags');
-      document.getElementById('c-out-yards').textContent = cuYd.toFixed(2) + ' cubic yards (' + totalCuFt.toFixed(1) + ' ft³ / ' + (totalCuFt / 35.3147).toFixed(2) + ' m³)';
-      document.getElementById('c-out-note').textContent = cuYd >= 1.5 ? 'Note: At 1.5+ cubic yards, ordering a ready-mix truck or towable mixer usually saves a full day of heavy mixing and prevents cold joints.' : 'Note: Under 1.5 cubic yards, mixing bagged concrete on-site is practical and avoids ready-mix short-load fees.';
+      var outBags = document.getElementById('c-out-bags');
+      if (yld > 0) {
+        var bags = ceilSafe(totalCuFt / yld);
+        outBags.textContent = bags + (bags === 1 ? ' bag' : ' bags');
+      } else {
+        outBags.textContent = 'Enter bag yield';
+      }
+      document.getElementById('c-out-yards').textContent = metric
+        ? (totalCuFt / CUFT_PER_M3).toFixed(2) + ' m³ (' + cuYd.toFixed(2) + ' cubic yards, ' + totalCuFt.toFixed(1) + ' ft³)'
+        : cuYd.toFixed(2) + ' cubic yards (' + totalCuFt.toFixed(1) + ' ft³ / ' + (totalCuFt / CUFT_PER_M3).toFixed(2) + ' m³)';
+      document.getElementById('c-out-note').textContent = cuYd >= 1.5
+        ? 'Rule of thumb: at around 1.5 cubic yards or more, price a ready-mix delivery before you buy bags. Ask local suppliers about short-load fees.'
+        : 'Rule of thumb: under about 1.5 cubic yards, mixing bags yourself is usually practical.';
     }
     updateConc();
   </script>
