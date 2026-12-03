@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tile Calculator with Waste &amp; Box Size — DIY Project Calculators</title>
   <meta name="description" content="Calculate floor or wall tile in square feet, tiles, and boxes with waste allowance for straight, diagonal, or herringbone layouts." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/tile.html" />
   <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Tile Calculator with Waste & Box Size", "url": "https://welles-carbert.github.io/DIY-calc/tile.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <header class="site-header">
@@ -63,11 +65,11 @@
             </select>
           </div>
           <div>
-            <label for="t-waste">Waste allowance (%)</label>
+            <label for="t-waste">Extra for cuts and breakage (%)</label>
             <input type="number" id="t-waste" value="10" step="1" min="0" oninput="updateTile()" />
           </div>
           <div>
-            <label for="t-box">Box size (sq ft / box)</label>
+            <label for="t-box">Box coverage (<span class="u-box">sq ft per box</span>)</label>
             <input type="number" id="t-box" value="15" step="0.5" min="1" oninput="updateTile()" />
           </div>
         </div>
@@ -81,8 +83,8 @@
       </div>
     </div>
 
-    <!-- AD SPOT -->
-    <div class="ad-spot">AD SPOT — Between calculator and explainer</div>
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
 
     <article>
       <h2>How to measure a floor or wall for tile</h2>
@@ -90,7 +92,7 @@
         <li><strong>Measure widest length and width:</strong> Pull your tape across the room or backsplash and round up to the next half-foot.</li>
         <li><strong>Split L-shaped bathrooms or kitchen islands into rectangles:</strong> Divide odd rooms into Box A and Box B on paper, find the area of each, and add them together.</li>
         <li><strong>Check whether cabinets stay or go:</strong> Tile wall-to-wall if replacing a vanity later; otherwise measure up to 2 inches under the toe-kick.</li>
-        <li><strong>Read the box coverage printed on the tile carton:</strong> Most 12×24 floor tile cartons hold 14 to 16 sq ft per box.</li>
+        <li><strong>Read the box coverage printed on the tile carton:</strong> It is printed on the box and on the store's product page, and it changes from tile to tile, so type in the real number. The 15 sq ft default is only a placeholder.</li>
       </ol>
 
       <h2>The math in plain words (with a 10×12 floor example)</h2>
@@ -99,11 +101,11 @@
         <strong>Worked example (10×12 ft floor with 12×24" tile):</strong> 10 × 12 = 120 sq ft base area. Plus 10% waste (12 sq ft) = 132 sq ft total. Each 12×24" tile covers 2 sq ft, so you need <strong>66 tiles</strong>. At 15 sq ft per box, 132 ÷ 15 = 8.8, which rounds up to <strong>9 boxes</strong>.
       </div>
 
-      <!-- AD SPOT -->
-      <div class="ad-spot">AD SPOT — Between explainer sections</div>
+      <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+      <div class="ad-spot"></div>
 
       <h2>What changes the answer</h2>
-      <p>Diagonal (45-degree) and herringbone layouts require cutting every perimeter tile at an angle, raising waste from 10% to 15%–20%. Large-format tiles (24×24" or larger) also require at least 15% waste because one broken L-cut around a doorway costs 4+ sq ft at once. Check the label or manufacturer's page for exact carton coverage.</p>
+      <p>Diagonal (45-degree) and herringbone layouts cut every edge tile at an angle, so they waste more than a straight grid. The pattern menu uses common rules of thumb (10% straight, 12% running bond, 15% diagonal, 18% herringbone), not measured figures, so add more if the room has lots of corners. Large tiles also waste more: one broken 24×24" tile is 4 sq ft gone at once.</p>
 
       <h2>Common mistakes</h2>
       <ul>
@@ -113,35 +115,36 @@
 
       <h2>Frequently asked questions</h2>
       <h3>Does grout width change my tile count?</h3>
-      <p>No—nominal tile sizes already accommodate standard grout joints, and subtracting grout width risks leaving you short.</p>
+      <p>No. Nominal tile sizes already accommodate standard grout joints, and subtracting grout width risks leaving you short.</p>
       <h3>How much thinset mortar do I need?</h3>
-      <p>A 50 lb bag covers roughly 40–50 sq ft with a 1/2"×1/2" trowel for large floor tile, or 75–90 sq ft with a 1/4"×1/4" trowel for wall tile.</p>
+      <p>It depends on the trowel notch: a bigger notch for bigger tile uses more mortar. The coverage chart for each trowel size is printed on the thinset bag, so check it against the square footage above before you buy.</p>
+      <p class="sources">Sources and cross-checks: waste percentages are rules of thumb used by tile installers, not a standard. Tile count assumes the nominal tile size on the box, which already allows for normal grout lines. Box coverage always comes from your carton.</p>
     </article>
 
     <section style="margin-top:2.5rem;">
       <h2>What you'll need</h2>
       <!-- AFFILIATE LINK DISCLOSURE BOX -->
       <div class="disclosure-box">
-        <strong>Disclosure:</strong> Some links below are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. Free or on-hand options are listed first.
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
       </div>
       <ul class="tool-list">
         <li class="tool-item">
-          <div><strong>1. Cardboard templates &amp; pencil (Free / on-hand first)</strong> — Cut flattened tile box cardboard to test complex doorway and toilet flange cuts before cutting real porcelain.</div>
+          <div><strong>1. Cardboard templates &amp; pencil (free, likely already on hand).</strong> Cut flattened tile box cardboard to test complex doorway and toilet flange cuts before cutting real porcelain.</div>
         </li>
         <li class="tool-item">
-          <div><strong>2. Stainless steel notched trowel</strong> — Meters out consistent mortar depth so tiles bed flat without hollow spots.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=stainless+steel+notched+tile+trowel" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>2. Stainless steel notched trowel.</strong> Meters out consistent mortar depth so tiles bed flat without hollow spots.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=stainless+steel+notched+tile+trowel" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
         <li class="tool-item">
-          <div><strong>3. Tile spacers &amp; anti-lippage leveling clips</strong> — Keeps grout lines uniform and prevents raised edges between adjacent tiles.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=tile+spacers+and+leveling+system+clips" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>3. Tile spacers &amp; anti-lippage leveling clips.</strong> Keeps grout lines uniform and prevents raised edges between adjacent tiles.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=tile+spacers+and+leveling+system+clips" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
         <li class="tool-item">
-          <div><strong>4. 24-inch manual score-and-snap tile cutter &amp; grout float</strong> — Makes fast straight cuts without dust or water spray.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=24+inch+manual+tile+cutter+and+grout+float" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>4. 24-inch manual score-and-snap tile cutter &amp; grout float.</strong> Makes fast straight cuts without dust or water spray.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=24+inch+manual+tile+cutter+and+grout+float" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
       </ul>
     </section>
@@ -153,60 +156,66 @@
       <div class="footer-links">
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // All math runs in square feet. Metric inputs are converted in.
+    var SQFT_PER_M2 = 10.7639, FT_PER_M = 3.28084, CM_PER_IN = 2.54;
     var tileUnit = 'imperial';
+    function num(id, fallback) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isFinite(v) && v >= 0 ? v : fallback;
+    }
+    function setVal(id, v, d) { document.getElementById(id).value = +v.toFixed(d); }
+    // Round up, ignoring floating-point dust (132.00000000000003 must stay 132).
+    function ceilSafe(x) { return Math.ceil(x - 1e-9); }
     function onPatternChange() {
       document.getElementById('t-waste').value = document.getElementById('t-pat').value;
       updateTile();
     }
     function setTileUnit(u) {
       if (u === tileUnit) return;
-      var l = parseFloat(document.getElementById('t-len').value) || 0;
-      var w = parseFloat(document.getElementById('t-wid').value) || 0;
-      var tl = parseFloat(document.getElementById('t-tlen').value) || 0;
-      var tw = parseFloat(document.getElementById('t-twid').value) || 0;
-      if (u === 'metric') {
-        document.getElementById('t-len').value = (l * 0.3048).toFixed(2);
-        document.getElementById('t-wid').value = (w * 0.3048).toFixed(2);
-        document.getElementById('t-tlen').value = Math.round(tl * 2.54);
-        document.getElementById('t-twid').value = Math.round(tw * 2.54);
-      } else {
-        document.getElementById('t-len').value = (l / 0.3048).toFixed(1);
-        document.getElementById('t-wid').value = (w / 0.3048).toFixed(1);
-        document.getElementById('t-tlen').value = Math.round(tl / 2.54);
-        document.getElementById('t-twid').value = Math.round(tw / 2.54);
-      }
+      var toM = u === 'metric';
+      ['t-len', 't-wid'].forEach(function (id) { var v = num(id, 0); setVal(id, toM ? v / FT_PER_M : v * FT_PER_M, 2); });
+      ['t-tlen', 't-twid'].forEach(function (id) { var v = num(id, 0); setVal(id, toM ? v * CM_PER_IN : v / CM_PER_IN, 1); });
+      var b = num('t-box', 0); setVal('t-box', toM ? b / SQFT_PER_M2 : b * SQFT_PER_M2, 2);
+      document.getElementById('t-box').step = toM ? '0.05' : '0.5';
       tileUnit = u;
-      document.getElementById('btn-imp').className = u === 'imperial' ? 'active' : '';
-      document.getElementById('btn-met').className = u === 'metric' ? 'active' : '';
-      var spans = document.querySelectorAll('.u-len');
-      for (var i = 0; i < spans.length; i++) spans[i].textContent = u === 'imperial' ? 'ft' : 'm';
-      var sm = document.querySelectorAll('.u-sm');
-      for (var j = 0; j < sm.length; j++) sm[j].textContent = u === 'imperial' ? 'inches' : 'cm';
+      document.getElementById('btn-imp').className = toM ? '' : 'active';
+      document.getElementById('btn-met').className = toM ? 'active' : '';
+      document.querySelectorAll('.u-len').forEach(function (el) { el.textContent = toM ? 'm' : 'ft'; });
+      document.querySelectorAll('.u-sm').forEach(function (el) { el.textContent = toM ? 'cm' : 'inches'; });
+      document.querySelectorAll('.u-box').forEach(function (el) { el.textContent = toM ? 'm² per box' : 'sq ft per box'; });
       updateTile();
     }
     function updateTile() {
-      var l = parseFloat(document.getElementById('t-len').value) || 0;
-      var w = parseFloat(document.getElementById('t-wid').value) || 0;
-      var tl = parseFloat(document.getElementById('t-tlen').value) || 1;
-      var tw = parseFloat(document.getElementById('t-twid').value) || 1;
-      var waste = parseFloat(document.getElementById('t-waste').value) || 0;
-      var box = parseFloat(document.getElementById('t-box').value) || 15;
-
-      var baseSqFt = tileUnit === 'imperial' ? (l * w) : (l * w * 10.7639);
+      var metric = tileUnit === 'metric';
+      var l = num('t-len', 0), w = num('t-wid', 0);
+      var tl = num('t-tlen', 0), tw = num('t-twid', 0);
+      var waste = num('t-waste', 0);
+      var box = num('t-box', 0);
+      var baseSqFt = metric ? l * w * SQFT_PER_M2 : l * w;
+      var tileSqFt = metric ? (tl * tw / 10000) * SQFT_PER_M2 : (tl * tw) / 144;
+      var boxSqFt = metric ? box * SQFT_PER_M2 : box;
       var totalSqFt = baseSqFt * (1 + waste / 100);
-      var tileSqFt = tileUnit === 'imperial' ? ((tl * tw) / 144) : (((tl * tw) / 10000) * 10.7639);
-      var tiles = Math.ceil(totalSqFt / tileSqFt);
-      var boxes = Math.ceil(totalSqFt / box);
-      document.getElementById('t-out-boxes').textContent = boxes + (boxes === 1 ? ' box' : ' boxes');
-      document.getElementById('t-out-tiles').textContent = tiles + ' tiles (' + totalSqFt.toFixed(1) + ' sq ft / ' + (totalSqFt / 10.7639).toFixed(1) + ' m² with waste)';
-      document.getElementById('t-out-area').textContent = 'Base area: ' + baseSqFt.toFixed(1) + ' sq ft + ' + waste + '% waste = ' + totalSqFt.toFixed(1) + ' sq ft';
+      var tiles = tileSqFt > 0 ? ceilSafe(totalSqFt / tileSqFt) : 0;
+      var outBoxes = document.getElementById('t-out-boxes');
+      if (boxSqFt > 0) {
+        var boxes = ceilSafe(totalSqFt / boxSqFt);
+        outBoxes.textContent = boxes + (boxes === 1 ? ' box' : ' boxes');
+      } else {
+        outBoxes.textContent = 'Enter box coverage';
+      }
+      document.getElementById('t-out-tiles').textContent = tileSqFt > 0
+        ? tiles + (tiles === 1 ? ' tile' : ' tiles') + ' (' + totalSqFt.toFixed(1) + ' sq ft / ' + (totalSqFt / SQFT_PER_M2).toFixed(2) + ' m² with waste)'
+        : 'Enter a tile size';
+      document.getElementById('t-out-area').textContent = metric
+        ? 'Area: ' + (baseSqFt / SQFT_PER_M2).toFixed(2) + ' m² + ' + waste + '% waste = ' + (totalSqFt / SQFT_PER_M2).toFixed(2) + ' m²'
+        : 'Area: ' + baseSqFt.toFixed(1) + ' sq ft + ' + waste + '% waste = ' + totalSqFt.toFixed(1) + ' sq ft';
     }
     updateTile();
   </script>

@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fence Calculator: Posts, Rails &amp; Pickets — DIY Project Calculators</title>
   <meta name="description" content="Calculate fence posts, horizontal rails, pickets, and post-hole concrete from total fence length, post spacing, height, and gate count." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/fence.html" />
   <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fence Calculator: Posts, Rails & Pickets", "url": "https://welles-carbert.github.io/DIY-calc/fence.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
   <header class="site-header">
@@ -55,79 +57,97 @@
             <label for="f-gwid">Gate width each (<span class="u-len">ft</span>)</label>
             <input type="number" id="f-gwid" value="4" step="0.5" min="2" oninput="updateFence()" />
           </div>
+        </div>
+        <div class="field-row">
           <div>
             <label for="f-pwid">Picket width (<span class="u-sm">inches</span>)</label>
             <input type="number" id="f-pwid" value="5.5" step="0.25" min="1" oninput="updateFence()" />
           </div>
           <div>
-            <label for="f-pgap">Picket gap (<span class="u-sm">inches</span>)</label>
+            <label for="f-pgap">Gap between pickets (<span class="u-sm">inches</span>)</label>
             <input type="number" id="f-pgap" value="0" step="0.125" min="0" oninput="updateFence()" />
           </div>
+          <div>
+            <label for="f-extra">Extra pickets (%)</label>
+            <input type="number" id="f-extra" value="5" step="1" min="0" oninput="updateFence()" />
+          </div>
         </div>
+        <div class="field-row">
+          <div>
+            <label for="f-hdiam">Post hole width (<span class="u-sm">inches</span>)</label>
+            <input type="number" id="f-hdiam" value="10" step="0.5" min="4" oninput="updateFence()" />
+          </div>
+          <div>
+            <label for="f-hdep">Post hole depth (<span class="u-sm">inches</span>)</label>
+            <input type="number" id="f-hdep" value="36" step="1" min="12" oninput="updateFence()" />
+          </div>
+        </div>
+        <p class="note">Assumes 4×4 posts (3.5 in actual) set in 80 lb bags of concrete mix (0.60 ft³ each). Quikrete's guide says to bury about one third of the post's total length and dig the hole about 3 times the post's width. Your local frost depth or code can require deeper holes.</p>
       </div>
 
       <div class="panel-results">
         <div>Lumber count to buy:</div>
-        <div class="big-result" id="f-out-main">14 posts · 36 rails · 219 pickets</div>
+        <div class="big-result" id="f-out-main"></div>
         <div id="f-out-sub" style="padding-top:0.75rem;border-top:1px solid #e7e5e4;font-size:0.85rem;"></div>
       </div>
     </div>
 
-    <!-- AD SPOT -->
-    <div class="ad-spot">AD SPOT — Between calculator and explainer</div>
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
 
     <article>
       <h2>How to measure a yard line for a fence</h2>
       <ol>
-        <li><strong>Locate property pins and call 811 first:</strong> Step 2 to 6 inches inside your boundary line and wait for utility locate markings before digging.</li>
+        <li><strong>Find your property line and call 811 first:</strong> In the US, <a href="https://call811.com/" rel="noopener" target="_blank">811</a> is the free call-before-you-dig line. Wait for the utility markings before digging, and set the fence a few inches inside your line.</li>
         <li><strong>Measure each straight leg from corner to corner:</strong> Drive a stake at each corner and pull a 100-foot tape or mason string tight.</li>
         <li><strong>Count gate interruptions and detached ends:</strong> Each gate opening or break against a wall adds an extra terminal post.</li>
       </ol>
 
       <h2>The math in plain words (with a 100-foot fence example)</h2>
-      <p>Subtract gate openings from total fence length, then divide by your post spacing (typically 8 feet on-center) and round up to find the number of bays (sections). Add 1 end post plus 1 extra post per gate interruption. Multiply bays by 3 rails per bay for a 6-foot fence (or 2 rails for a 4-foot fence). Convert total fence length to inches and divide by (actual picket width + gap) to get total pickets.</p>
+      <p>Subtract gate openings from total fence length, then divide by your post spacing (8 feet on-center is common) and round up to find the number of sections. Add 1 post to close the line, plus 1 extra post per gate. Rails follow a common rule of thumb: 2 per section up to about 4.5 ft tall, 3 up to about 6.5 ft, and 4 above that. Convert total fence length to inches and divide by (actual picket width + gap) to get pickets, then add a few percent for warped or split boards.</p>
       <div class="worked-example">
-        <strong>Worked example (100 ft fence, 8 ft spacing, 6 ft tall, one 4 ft gate):</strong> 100 − 4 = 96 ft net run ÷ 8 ft = 12 bays. Posts = 12 + 1 + 1 gate post = <strong>14 posts</strong>. Rails = 12 bays × 3 = <strong>36 rails</strong>. Pickets = 1,200 inches ÷ 5.5" dog-ear picket = <strong>219 pickets</strong>.
+        <strong>Worked example (100 ft fence, 8 ft spacing, 6 ft tall, one 4 ft gate):</strong> 100 − 4 = 96 ft net run ÷ 8 ft = 12 bays. Posts = 12 + 1 + 1 gate post = <strong>14 posts</strong>. Rails = 12 bays × 3 = <strong>36 rails</strong>. Pickets = 1,200 inches ÷ 5.5" picket = 218.2, plus 5% extra = 229.1, which rounds up to <strong>230 pickets</strong>. Concrete for 10-inch holes 36 inches deep: about 2.3 bags per hole, so 14 holes need <strong>33 bags</strong> of 80 lb mix.
       </div>
 
-      <!-- AD SPOT -->
-      <div class="ad-spot">AD SPOT — Between explainer sections</div>
+      <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+      <div class="ad-spot"></div>
 
       <h2>What changes the answer</h2>
-      <p>A nominal "1×6" wood picket actually measures <strong>5.5 inches wide</strong> (and a "1×4" measures 3.5 inches wide)—check the product tag or measure one board off the pile. In high-wind regions, tightening post spacing from 8 feet down to 6 feet prevents leaning. Shadowbox (board-on-board) fences need 35% to 40% more pickets for overlapping both sides.</p>
+      <p>A board sold as "1×6" actually measures about <strong>5.5 inches wide</strong>, and a "1×4" about 3.5 inches, per the <a href="https://www.lowes.com/n/how-to/nominal-actual-lumber-sizes" rel="noopener" target="_blank">Lowe's guide to nominal and actual lumber sizes</a>. Measure one board off the pile to be sure. Closer post spacing (6 feet instead of 8) makes a stiffer fence in windy spots, at the cost of more posts. Shadowbox (board-on-board) fences put pickets on both sides with overlap, so they need a lot more pickets than this calculator shows; work out the overlap for your design.</p>
 
       <h2>Common mistakes</h2>
       <ul>
-        <li><strong>Buying 6-foot posts for a 6-foot fence:</strong> At least 24 to 30 inches of post goes underground, so a 6-foot fence requires 8-foot 4×4 posts.</li>
-        <li><strong>Leaving gaps between wet pressure-treated pickets:</strong> Wet treated pickets shrink ~1/8" to 1/4" as they dry; butt privacy pickets tight together on day one.</li>
+        <li><strong>Buying 6-foot posts for a 6-foot fence:</strong> Part of every post goes underground. Quikrete's guide puts about a third of the post in the hole, which is why the calculator shows the full post length to buy.</li>
+        <li><strong>Leaving gaps between wet pressure-treated pickets:</strong> Wet treated boards shrink as they dry, so for a privacy fence many builders butt the pickets tight on day one and let the gaps open on their own.</li>
       </ul>
 
       <h2>Frequently asked questions</h2>
       <h3>How many screws or nails per picket?</h3>
-      <p>Use 2 exterior ring-shank nails or deck screws per rail crossing (6 fasteners per picket on a 3-rail fence).</p>
+      <p>A common approach is 2 exterior-rated nails or screws where each picket crosses a rail, so 6 per picket on a 3-rail fence. Use fasteners rated for treated lumber.</p>
       <h3>How many bags of concrete per fence post?</h3>
-      <p>Plan on two 80 lb bags of concrete per 10-inch diameter hole set 24–30 inches deep.</p>
+      <p>It depends on the hole. A 10-inch hole 36 inches deep around a 4×4 takes about 2.3 bags of 80 lb mix, and a 30-inch-deep hole about 1.9. The calculator above works it out from your hole size.</p>
+      <p class="sources">Sources: post-hole depth and width guidance and the 0.60 ft³ bag yield from the <a href="https://www.quikrete.com/PDFs/DATA_SHEET-Concrete%20Mix%201101.pdf" rel="noopener" target="_blank">Quikrete Concrete Mix data sheet</a>. Picket sizes from the <a href="https://www.lowes.com/n/how-to/nominal-actual-lumber-sizes" rel="noopener" target="_blank">Lowe's guide to nominal and actual lumber sizes</a>. Rails per section and post spacing are common rules of thumb. Check local code and HOA rules for height and setbacks.</p>
     </article>
 
     <section style="margin-top:2.5rem;">
       <h2>What you'll need</h2>
       <!-- AFFILIATE LINK DISCLOSURE BOX -->
       <div class="disclosure-box">
-        <strong>Disclosure:</strong> Some links below are affiliate links. If you buy through them, we may earn a small commission at no extra cost to you. Free or on-hand options are listed first.
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
       </div>
       <ul class="tool-list">
         <li class="tool-item">
-          <div><strong>1. Scrap 1×4 rail-height spacer block (Free / on-hand first)</strong> — Rest horizontal 2×4 rails on a pre-cut scrap block while driving screws so you can work solo.</div>
+          <div><strong>1. Scrap 1×4 rail-height spacer block (free, likely already on hand).</strong> Rest horizontal 2×4 rails on a pre-cut scrap block while driving screws so you can work solo.</div>
         </li>
         <li class="tool-item">
-          <div><strong>2. Braided nylon mason's string line &amp; line level</strong> — Keeps 100 feet of post holes and picket tops dead straight from corner to corner.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=braided+nylon+masons+string+line+and+level" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>2. Braided nylon mason's string line &amp; line level.</strong> Keeps 100 feet of post holes and picket tops dead straight from corner to corner.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=braided+nylon+masons+string+line+and+level" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
         <li class="tool-item">
-          <div><strong>3. Fiberglass handle clamshell post hole digger</strong> — Cleans loose dirt out of deep post holes cleanly.</div>
-          <!-- AFFILIATE LINK -->
-          <a class="btn-price" href="https://www.amazon.com/s?k=fiberglass+post+hole+digger" target="_blank" rel="noopener noreferrer sponsored">Check current price</a>
+          <div><strong>3. Fiberglass handle clamshell post hole digger.</strong> Cleans loose dirt out of deep post holes cleanly.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=fiberglass+post+hole+digger" target="_blank" rel="sponsored noopener">Check current price</a>
         </li>
       </ul>
     </section>
@@ -139,50 +159,79 @@
       <div class="footer-links">
         <a href="about.html">About</a>
         <a href="contact.html">Contact</a>
-        <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
         <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
   <script>
+    // All math runs in feet and inches. Metric inputs are converted in.
+    var FT_PER_M = 3.28084, CM_PER_IN = 2.54;
+    var POST_IN = 3.5;      // actual width of a 4x4 post
+    var BAG_CUFT = 0.60;    // 80 lb bag of concrete mix (Quikrete data sheet)
+    var STOCK_POSTS = [8, 10, 12, 14, 16]; // common post lengths in feet
     var fenceUnit = 'imperial';
+    function num(id, fallback) {
+      var v = parseFloat(document.getElementById(id).value);
+      return isFinite(v) && v >= 0 ? v : fallback;
+    }
+    function setVal(id, v, d) { document.getElementById(id).value = +v.toFixed(d); }
+    function ceilSafe(x) { return Math.ceil(x - 1e-9); }
     function setFenceUnit(u) {
       if (u === fenceUnit) return;
+      var toM = u === 'metric';
+      ['f-len', 'f-spc', 'f-hei', 'f-gwid'].forEach(function (id) { var v = num(id, 0); setVal(id, toM ? v / FT_PER_M : v * FT_PER_M, 2); });
+      ['f-pwid', 'f-pgap', 'f-hdiam', 'f-hdep'].forEach(function (id) { var v = num(id, 0); setVal(id, toM ? v * CM_PER_IN : v / CM_PER_IN, 1); });
       fenceUnit = u;
-      document.getElementById('btn-imp').className = u === 'imperial' ? 'active' : '';
-      document.getElementById('btn-met').className = u === 'metric' ? 'active' : '';
-      var spans = document.querySelectorAll('.u-len');
-      for (var i = 0; i < spans.length; i++) spans[i].textContent = u === 'imperial' ? 'ft' : 'm';
-      var sm = document.querySelectorAll('.u-sm');
-      for (var j = 0; j < sm.length; j++) sm[j].textContent = u === 'imperial' ? 'inches' : 'cm';
+      document.getElementById('btn-imp').className = toM ? '' : 'active';
+      document.getElementById('btn-met').className = toM ? 'active' : '';
+      document.querySelectorAll('.u-len').forEach(function (el) { el.textContent = toM ? 'm' : 'ft'; });
+      document.querySelectorAll('.u-sm').forEach(function (el) { el.textContent = toM ? 'cm' : 'inches'; });
       updateFence();
     }
     function updateFence() {
-      var len = parseFloat(document.getElementById('f-len').value) || 0;
-      var spc = parseFloat(document.getElementById('f-spc').value) || 8;
-      var hei = parseFloat(document.getElementById('f-hei').value) || 6;
-      var gates = parseInt(document.getElementById('f-gates').value, 10) || 0;
-      var gwid = parseFloat(document.getElementById('f-gwid').value) || 4;
-      var pwid = parseFloat(document.getElementById('f-pwid').value) || 5.5;
-      var pgap = parseFloat(document.getElementById('f-pgap').value) || 0;
+      var metric = fenceUnit === 'metric';
+      var toFt = metric ? FT_PER_M : 1, toIn = metric ? 1 / CM_PER_IN : 1;
+      var lenFt = num('f-len', 0) * toFt;
+      var spcFt = num('f-spc', 0) * toFt;
+      var heiFt = num('f-hei', 0) * toFt;
+      var gates = Math.floor(num('f-gates', 0));
+      var gwidFt = num('f-gwid', 0) * toFt;
+      var pwidIn = num('f-pwid', 0) * toIn, pgapIn = num('f-pgap', 0) * toIn;
+      var extra = num('f-extra', 0);
+      var holeDiaIn = num('f-hdiam', 0) * toIn, holeDepIn = num('f-hdep', 0) * toIn;
+      var main = document.getElementById('f-out-main'), sub = document.getElementById('f-out-sub');
+      if (spcFt <= 0 || pwidIn + pgapIn <= 0) { main.textContent = 'Check spacing and picket width'; sub.textContent = ''; return; }
 
-      var factor = fenceUnit === 'imperial' ? 1 : 3.28084;
-      var lenFt = len * factor;
-      var spcFt = spc * factor;
-      var heiFt = hei * factor;
-      var gwidFt = gwid * factor;
+      // Fence sections between posts, after taking out the gate openings.
       var netFt = Math.max(0, lenFt - gates * gwidFt);
-      var bays = netFt > 0 ? Math.ceil(netFt / spcFt) : 0;
-      var posts = (bays > 0 ? bays + 1 : 0) + gates;
+      var bays = netFt > 0 ? ceilSafe(netFt / spcFt) : 0;
+      // One post per section plus one to close the line, plus one more for each gate opening (gates in a straight run).
+      var posts = bays > 0 ? bays + 1 + gates : 0;
       var railsPerBay = heiFt <= 4.5 ? 2 : (heiFt <= 6.5 ? 3 : 4);
       var rails = bays * railsPerBay;
-      var pwidIn = fenceUnit === 'imperial' ? pwid : (pwid / 2.54);
-      var pgapIn = fenceUnit === 'imperial' ? pgap : (pgap / 2.54);
-      var pickets = Math.ceil((lenFt * 12) / Math.max(1, pwidIn + pgapIn));
+      // Pickets cover the full length, gates included, so the gates can be built from the same boards.
+      var pickets = ceilSafe(((lenFt * 12) / (pwidIn + pgapIn)) * (1 + extra / 100));
+      // Concrete: hole volume minus the post, per hole.
+      var holeR = holeDiaIn / 2;
+      var perHoleCuFt = Math.max(0, (Math.PI * holeR * holeR - POST_IN * POST_IN) * holeDepIn / 1728);
+      var bags = ceilSafe(perHoleCuFt * posts / BAG_CUFT);
+      var postLenFt = heiFt + holeDepIn / 12;
+      var stock = STOCK_POSTS.filter(function (L) { return L >= postLenFt - 1e-9; })[0];
 
-      document.getElementById('f-out-main').textContent = posts + ' posts · ' + rails + ' rails · ' + pickets + ' pickets';
-      document.getElementById('f-out-sub').textContent = bays + ' sections (' + railsPerBay + ' rails/section) · ' + (posts * 2) + ' bags of 80 lb concrete for post holes';
+      main.innerHTML = '';
+      [posts + (posts === 1 ? ' post' : ' posts'), rails + (rails === 1 ? ' rail' : ' rails'), pickets + (pickets === 1 ? ' picket' : ' pickets')].forEach(function (t) {
+        var d = document.createElement('div'); d.textContent = t; main.appendChild(d);
+      });
+      var lines = [
+        bays + (bays === 1 ? ' section' : ' sections') + ', ' + railsPerBay + ' rails each. Rails must be at least ' + (metric ? (spcFt / FT_PER_M).toFixed(2) + ' m' : (+spcFt.toFixed(2)) + ' ft') + ' long.',
+        bags + ' bags of 80 lb concrete mix for ' + posts + ' post holes (about ' + (perHoleCuFt / BAG_CUFT).toFixed(1) + ' bags per hole).',
+        'Each post needs to be ' + (+postLenFt.toFixed(1)) + ' ft long (' + (+heiFt.toFixed(1)) + ' ft above ground + ' + (+(holeDepIn / 12).toFixed(1)) + ' ft in the hole). ' + (stock ? 'Buy ' + stock + ' ft posts.' : 'That is longer than most stock posts; check with your lumber yard.'),
+        'Gate frames are not included. Build each gate from the same pickets plus 2 to 3 rails.'
+      ];
+      sub.innerHTML = '';
+      lines.forEach(function (t) { var p = document.createElement('p'); p.style.margin = '0 0 0.5rem'; p.textContent = t; sub.appendChild(p); });
     }
     updateFence();
   </script>
