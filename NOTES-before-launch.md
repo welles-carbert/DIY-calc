@@ -15,7 +15,7 @@ This file sits outside `docs/`, so GitHub Pages does not publish it.
 | Contact email (a free Gmail made for this site): contact.html (2) and privacy.html (1) | `CONTACT_EMAIL` |
 | Affiliate programs you join, named on disclosure.html | `EDIT` |
 | Affiliate links: each is a plain Amazon search link now. Swap for your tagged link after joining. Keep `rel="sponsored noopener"`. 13 links on 5 pages | `AFFILIATE LINK` |
-| Ad spots: 9 empty `<div class="ad-spot">` boxes, 2 per calculator page, 2 on the guide, 1 on the home page. None on trust pages | `AD SPOT` |
+| Ad spots: 11 empty `<div class="ad-spot">` boxes, 2 per calculator page, 2 on the guide, 1 on the home page. None on trust pages | `AD SPOT` |
 | Domain: replace `https://welles-carbert.github.io/DIY-calc/` in every file in docs/ (canonical tags, JSON-LD, sitemap.xml, robots.txt), then add a `docs/CNAME` file | the live address |
 
 ## Sources used on the pages
