@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topsoil Calculator: Cubic Yards and Bags — DIY Project Calculators</title>
+  <meta name="description" content="Work out how much topsoil you need to fill a garden bed, level a lawn or top-dress, in cubic yards and bags." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/topsoil.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Topsoil Calculator: Cubic Yards and Bags", "url": "https://welles-carbert.github.io/DIY-calc/topsoil.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-depth-warn="" data-bag-word="bags">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="paint.html">Paint</a>
+        <a href="tile.html">Tile</a>
+        <a href="concrete.html">Concrete</a>
+        <a href="fence.html">Fence</a>
+        <a href="mulch.html">Mulch</a>
+        <a href="gravel.html">Gravel</a>
+        <a href="topsoil.html" class="active">Topsoil</a>
+        <a href="how-to-measure.html">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Topsoil Calculator: Cubic Yards and Bags</h1>
+    <p class="lead">Enter the area and how deep you are filling to see how much topsoil to buy, in bulk cubic yards or bags.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in / yd³)</button>
+      <button type="button" id="btn-met">Metric (m / cm / m³)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="y-shape">Area shape</label>
+            <select id="y-shape">
+              <option value="rect">Rectangle or square</option>
+              <option value="circle">Circle (tree ring, round bed)</option>
+              <option value="area">I already know the area</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" id="row-rect">
+          <div>
+            <label for="y-len">Length (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-len" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-wid">Width (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-wid" value="20" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" id="row-circle" style="display:none;">
+          <div>
+            <label for="y-diam">Diameter (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-diam" value="6" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" id="row-area" style="display:none;">
+          <div>
+            <label for="y-area">Total area (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="y-area" value="100" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="y-depth">Depth (<span class="u-sm">inches</span>)</label>
+            <input type="number" id="y-depth" value="2" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-bag">Bag size (ft³, from the label)</label>
+            <select id="y-bag">
+              <option value="0.75" selected>0.75 ft³ bag (common)</option>
+              <option value="1">1 ft³ bag</option>
+              <option value="1.5">1.5 ft³ bag</option>
+              <option value="2">2 ft³ bag</option>
+            </select>
+          </div>
+          <div>
+            <label for="y-extra">Extra for settling (%)</label>
+            <input type="number" id="y-extra" value="0" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Topsoil to buy:</div>
+        <div class="big-result" id="y-out-main">–</div>
+        <div id="y-out-sub" style="font-weight:600;margin-bottom:0.75rem;"></div>
+        <div id="y-out-bags" style="padding-top:0.75rem;border-top:1px solid #e7e5e4;font-size:0.9rem;"></div>
+        <div id="y-warn" style="margin-top:0.5rem;font-size:0.85rem;color:#9a3412;"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure for topsoil</h2>
+      <ol>
+        <li><strong>Garden beds:</strong> Measure inside length and width in feet, and the depth from the current soil line to where you want the top to be.</li>
+        <li><strong>Low spots in a lawn:</strong> Lay a straight board across the dip and measure the gap at the deepest point. Use about half that number as the average depth, since dips taper toward the edges. This is an estimate, so round up.</li>
+        <li><strong>Round beds:</strong> Measure straight across the middle for the diameter.</li>
+      </ol>
+
+      <h2>The math, with a 10 × 20 ft area</h2>
+      <p>Area × depth (inches ÷ 12) = cubic feet. Divide by 27 for cubic yards, which is how bulk soil is sold. For bags, divide by the bag size on the label and round up.</p>
+      <div class="worked-example">
+        <strong>Worked example (10 × 20 ft area, 2 inches deep):</strong> 10 × 20 = 200 sq ft. 200 × (2 ÷ 12) = 33.3 cubic feet = <strong>1.23 cubic yards</strong>. In 0.75 ft³ bags: 33.3 ÷ 0.75 = 44.4, which rounds up to <strong>45 bags</strong>.
+      </div>
+      <p>One cubic yard fills 36 bags of 0.75 ft³ or 27 bags of 1 ft³. Past a cubic yard or two, a bulk delivery saves a lot of lifting.</p>
+      <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+      <div class="ad-spot"></div>
+
+      <h2>Topsoil, garden soil and compost are different products</h2>
+      <p>Topsoil is the general-purpose filler for leveling and building up ground. Bags labeled garden soil or raised bed mix are usually topsoil blended with compost or other organic matter for planting. Compost on its own is mainly used as an amendment mixed into existing soil. The calculator works the same for all of them, since they are all sold by volume.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Forgetting settling:</strong> Loose soil settles after watering and rain. If the finished level matters, add 10 to 20% in the Extra box. That is a rule of thumb, not a standard, and fluffier mixes settle more.</li>
+        <li><strong>Burying grass too deep:</strong> Spreading a thick layer over living lawn can smother it. For a thin top-dressing over grass, use a shallow depth and spread it in more than one pass.</li>
+        <li><strong>Mixing up bag sizes:</strong> Bags of the same weight can hold different volumes. Use the cubic feet printed on the label.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How much does a cubic yard of topsoil weigh?</h3>
+      <p>It varies a lot with moisture and how much organic matter it holds, so ask the supplier if your truck or trailer is near its limit.</p>
+      <h3>Should I buy bulk or bags?</h3>
+      <p>Compare the bag count above with the cubic yard figure at your supplier's prices. Bags are easier for small beds and tight spaces; bulk suits big fills.</p>
+      <p class="sources">Sources: volume and bag counts are plain math (27 ft³ per cubic yard). Settling percentages are rules of thumb, labeled as such. Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Flat shovel and garden rake (likely on hand).</strong> Spread and level the soil.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Lawn leveling rake.</strong> Spreads thin layers evenly over grass without burying it.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=lawn+leveling+rake" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Wheelbarrow or garden cart.</strong> Moves bulk soil from the driveway to the bed.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=garden+wheelbarrow+cart" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Raised bed kit (if you are building beds).</strong> Gives the soil a frame; measure the inside before you buy soil.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=raised+garden+bed+kit" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="yard.js"></script>
+</body>
+</html>
