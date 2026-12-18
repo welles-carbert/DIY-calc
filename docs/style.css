@@ -308,3 +308,8 @@ input[type="number"]:invalid {
 .footer-links a {
   color: var(--muted);
 }
+
+/* Simple data tables inside explainers */
+article table { width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem; font-size: 0.95rem; }
+article th, article td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid #e7e5e4; vertical-align: top; }
+article th { font-weight: 600; background: #fafaf9; }
