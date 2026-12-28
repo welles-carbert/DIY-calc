@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deck Board Calculator: Boards, Screws and Joists — DIY Project Calculators</title>
+  <meta name="description" content="Work out how many deck boards, screws and joists you need from your deck size, board width, gap and joist spacing, with waste included." />
+  <link rel="canonical" href="https://diy-project-calculators.pages.dev/deck" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Deck Board Calculator: Boards, Screws and Joists", "url": "https://diy-project-calculators.pages.dev/deck", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-calc="deck">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="./">All calculators</a>
+        <a href="how-to-measure">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Deck Board Calculator: Boards, Screws and Joists</h1>
+    <p class="lead">Enter your deck size and board width to see how many boards, screws and joists to buy. It covers the surface, not the structure underneath.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in)</button>
+      <button type="button" id="btn-met">Metric (m / cm)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="p-len">Deck length, along the boards (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-len" data-k="len" data-u="len" value="16" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-wid">Deck width, across the boards (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-wid" data-k="wid" data-u="len" value="12" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-board">Actual board width (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-board" data-k="board" data-u="sm" value="5.5" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-gap">Gap between boards (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-gap" data-k="gap" data-u="sm" value="0.125" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-stock">Board length you will buy (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-stock" data-k="stock" data-u="len" value="16" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-spacing">Joist spacing, center to center (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-spacing" data-k="spacing" data-u="sm" value="16" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-extra">Extra for cuts and bad boards (%)</label>
+            <input type="number" id="p-extra" data-k="extra" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Boards to buy:</div>
+        <div class="big-result" id="p-main">–</div>
+        <ul class="result-lines" id="p-lines"></ul>
+        <div class="result-warn" id="p-warn"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure for deck boards</h2>
+      <ol>
+        <li><strong>Pick the board direction first:</strong> Length is the side the boards run along. Width is the side you cross when you step from board to board.</li>
+        <li><strong>Measure a real board:</strong> A wood board sold as 6 inches wide is about 5.5 inches across. Use the real width, or you will come up short.</li>
+        <li><strong>Choose a board length that spans the deck:</strong> If one board reaches all the way, you have no joints to line up over joists.</li>
+      </ol>
+
+      <h2>The math, with a 16 × 12 ft deck</h2>
+      <p>Divide the deck width by one board plus one gap to get the number of rows. Then turn rows into boards and add extra for cuts.</p>
+      <div class="worked-example">
+        <strong>Worked example (16 × 12 ft, 5.5 in boards, 1/8 in gap):</strong> The width is 144 inches. Each row takes 5.625 inches, so you need 25.6, which means <strong>26 rows</strong>. With 16 ft boards that is 26 boards, and 10% extra makes <strong>29</strong>. Joists every 16 inches means 13 joists, and two screws per board at each one is 676 screws.
+      </div>
+      <p>When the last row is not a full board, you cut it lengthwise. You can also trim the first and last rows equally so both edges match.</p>
+    <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+      <h2>How far apart should joists be?</h2>
+      <p>Follow the limit from the company that makes your boards. These are two examples:</p>
+      <table>
+        <thead><tr><th>Board direction</th><th><a href="https://www.timbertech.com/resources/deck-building/deck-joist-spacing/" rel="noopener" target="_blank">TimberTech</a></th><th><a href="https://www.wolfhomeproducts.com/wp-content/uploads/2023/03/Wolf-Serenity-Decking-Installation-Guide-1.pdf" rel="noopener" target="_blank">Wolf Serenity</a></th></tr></thead>
+        <tbody>
+          <tr><td>Straight across the joists</td><td>16 in at most (24 in for its MAX boards)</td><td>16 in at most, 12 in for best results</td></tr>
+          <tr><td>Diagonal</td><td>12 in</td><td>12 in at most</td></tr>
+        </tbody>
+      </table>
+      <p>This calculator assumes straight boards. Diagonal decks need more boards for angled cuts as well as closer joists.</p>
+
+      <h2>This is not a structural plan</h2>
+      <p>The joist count tells you how many pieces to buy at a spacing. It does not tell you what size joists, beams, posts or footings will hold the deck up. Those come from your local building code, and many places need a permit. Check with your building department before you buy framing lumber.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Using the name instead of the real width:</strong> Counting with 6 inches instead of 5.5 leaves a 16 × 12 ft deck two boards short, before any waste.</li>
+        <li><strong>Guessing the gap:</strong> It depends on the material and sometimes the weather. Wolf asks for 1/8 to 3/16 inch between its boards. Check the guide for yours.</li>
+        <li><strong>Letting board ends float:</strong> When boards meet end to end, both ends need solid framing under them. Wolf asks for a double joist there.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How many screws go in each board?</h3>
+      <p>Two at every joist is common, and it is what <a href="https://www.wolfhomeproducts.com/wp-content/uploads/2023/03/Wolf-Serenity-Decking-Installation-Guide-1.pdf" rel="noopener" target="_blank">Wolf</a> asks for. The count above adds two more per row wherever boards meet end to end. Buy a box size above that number. If you use hidden clips, go by the coverage printed on the clip box.</p>
+      <h3>Does this cover stairs and railings?</h3>
+      <p>No. Work those out on their own, because their spacing and height come from building code.</p>
+      <h3>How much concrete do the posts need?</h3>
+      <p>Once your plan gives you the hole size, the <a href="concrete">concrete calculator</a> turns it into bags.</p>
+      <p class="sources">Sources: joist spacing limits from <a href="https://www.timbertech.com/resources/deck-building/deck-joist-spacing/" rel="noopener" target="_blank">TimberTech</a> and the <a href="https://www.wolfhomeproducts.com/wp-content/uploads/2023/03/Wolf-Serenity-Decking-Installation-Guide-1.pdf" rel="noopener" target="_blank">Wolf Serenity installation guide</a>; board gap, two screws per joist and double joists at joints from the Wolf guide. The 10% extra is a rule of thumb. Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Tape measure, chalk line and a few nails as spacers (likely on hand).</strong> A nail between boards keeps the gap even for free.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Exterior deck screws.</strong> Coated or stainless, long enough for your board. Check which kind your board maker requires.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=exterior+deck+screws" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Joist tape.</strong> Covers the tops of the joists so water doesn't sit in the screw holes.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=deck+joist+tape" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Board straightening tool.</strong> Pulls a bowed board into line while you drive the screws.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=deck+board+straightening+tool" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-calcs" aria-label="Calculators">
+      <a href="paint">Paint</a>
+      <a href="tile">Tile</a>
+      <a href="square-footage">Square footage</a>
+      <a href="mulch">Mulch</a>
+      <a href="gravel">Gravel</a>
+      <a href="topsoil">Topsoil</a>
+      <a href="sod">Sod</a>
+      <a href="concrete">Concrete</a>
+      <a href="fence">Fence</a>
+      <a href="deck">Deck</a>
+      <a href="paver">Paver</a>
+      <a href="retaining-wall">Retaining wall</a>
+    </nav>
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+        <a href="disclosure">Affiliate Disclosure</a>
+        <a href="privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="projects.js"></script>
+</body>
+</html>

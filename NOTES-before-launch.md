@@ -1,22 +1,23 @@
 # DIY Project Calculators: notes before launch
 
-This file sits outside `docs/`, so GitHub Pages does not publish it.
+This file sits outside `docs/`, so it is not published.
 
-- **What it is:** Free paint, tile, concrete and fence material calculators, each with a plain-English explainer, plus a "how to measure" guide.
+- **What it is:** Twelve free material calculators for the house and yard, each with a plain-English explainer, plus a "how to measure" guide.
 - **Template:** tool hub (site-kit)
 - **Who searches for it:** Homeowners and renters mid-project who type things like "how much paint for a 12x12 room", "how many bags of concrete for a 10x10 slab" or "fence picket calculator" before a store run.
-- **Live address for now:** https://welles-carbert.github.io/DIY-calc/ (after Pages is turned on: Settings > Pages > Deploy from a branch > `main` > `/docs`)
+- **Address:** https://diy-project-calculators.pages.dev on Cloudflare Pages (free). Settings: production branch `main`, no build command, output directory `docs`.
+- **Page addresses have no `.html`.** Cloudflare redirects `.html` to the short form, so canonical tags, links and the sitemap use the short form.
+- **Money plan:** affiliate links now, ads after there is traffic and a real domain. Empty ad spots stay hidden until ad code is pasted in.
 - **Name:** "DIY Project Calculators" is the draft name. Change it in every page's header, footer and title if you pick a new one.
 
 ## Placeholders to fill (search the code for these)
 
 | What | Search for |
 |---|---|
-| Contact email (a free Gmail made for this site): contact.html (2) and privacy.html (1) | `CONTACT_EMAIL` |
 | Affiliate programs you join, named on disclosure.html | `EDIT` |
-| Affiliate links: each is a plain Amazon search link now. Swap for your tagged link after joining. Keep `rel="sponsored noopener"`. 13 links on 5 pages | `AFFILIATE LINK` |
-| Ad spots: 11 empty `<div class="ad-spot">` boxes, 2 per calculator page, 2 on the guide, 1 on the home page. None on trust pages | `AD SPOT` |
-| Domain: replace `https://welles-carbert.github.io/DIY-calc/` in every file in docs/ (canonical tags, JSON-LD, sitemap.xml, robots.txt), then add a `docs/CNAME` file | the live address |
+| Affiliate links: each is a plain Amazon search link now. Swap for your tagged link after joining. Keep `rel="sponsored noopener"`. | `AFFILIATE LINK` |
+| Ad spots: empty `<div class="ad-spot">` boxes, hidden while empty. None on trust pages. Update the ads lines in privacy.html and disclosure.html when ads go on | `AD SPOT` |
+| Moving to another address: run `sh tools/set-address.sh https://new-address`, add the domain to the Cloudflare project, then add a Bulk Redirect (301) from the pages.dev address so rankings follow | `pages.dev` |
 
 ## Sources used on the pages
 

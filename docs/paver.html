@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paver Calculator: Pavers, Base Gravel and Sand — DIY Project Calculators</title>
+  <meta name="description" content="Work out how many pavers a patio or path needs, plus the cubic yards of base gravel and bedding sand, and how deep to dig." />
+  <link rel="canonical" href="https://diy-project-calculators.pages.dev/paver" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Paver Calculator: Pavers, Base Gravel and Sand", "url": "https://diy-project-calculators.pages.dev/paver", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-calc="paver">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="./">All calculators</a>
+        <a href="how-to-measure">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Paver Calculator: Pavers, Base Gravel and Sand</h1>
+    <p class="lead">Enter your patio and paver size to get the full shopping list: pavers, base gravel, bedding sand, and how deep to dig.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in)</button>
+      <button type="button" id="btn-met">Metric (m / cm)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="p-shape">Area shape</label>
+            <select id="p-shape" data-k="shape">
+              <option value="rect">Rectangle or square</option>
+              <option value="circle">Circle</option>
+              <option value="area">I already know the area</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" data-shape="rect">
+          <div>
+            <label for="p-len">Length (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-len" data-k="len" data-u="len" value="12" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-wid">Width (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-wid" data-k="wid" data-u="len" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" data-shape="circle" style="display:none;">
+          <div>
+            <label for="p-diam">Diameter (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-diam" data-k="diam" data-u="len" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" data-shape="area" style="display:none;">
+          <div>
+            <label for="p-known">Total area (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="p-known" data-k="known" data-u="area" value="120" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-pl">Paver length (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-pl" data-k="pl" data-u="sm" value="8" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-pw">Paver width (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-pw" data-k="pw" data-u="sm" value="4" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-thick">Paver thickness (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-thick" data-k="thick" data-u="sm" value="2.375" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-joint">Joint gap (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-joint" data-k="joint" data-u="sm" value="0" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-extra">Extra for cuts (%)</label>
+            <input type="number" id="p-extra" data-k="extra" value="5" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-base">Gravel base depth (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-base" data-k="base" data-u="sm" value="4" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-sand">Bedding sand depth (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-sand" data-k="sand" data-u="sm" value="1" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-edge">Base past the edge (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-edge" data-k="edge" data-u="sm" value="8" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-compact">Extra gravel for compaction (%)</label>
+            <input type="number" id="p-compact" data-k="compact" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Pavers to buy:</div>
+        <div class="big-result" id="p-main">–</div>
+        <ul class="result-lines" id="p-lines"></ul>
+        <div class="result-warn" id="p-warn"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure for a patio</h2>
+      <ol>
+        <li><strong>Outline it:</strong> Lay a garden hose or some boards on the ground in the shape you want, then measure length and width.</li>
+        <li><strong>Measure one real paver:</strong> Names like "4 × 8" are sometimes rounded. Use the size printed on the pallet tag, and include the joint gap if yours are spaced apart.</li>
+        <li><strong>Mark a wider line for digging:</strong> The gravel base should reach past the pavers so the edge has support. <a href="https://extension.oregonstate.edu/sites/extd8/files/documents/1/howtoinstallpavers.pdf" rel="noopener" target="_blank">Oregon State University Extension's paver guide</a> marks the digging line about 8 inches outside the patio.</li>
+      </ol>
+
+      <h2>The math, with a 12 × 10 ft patio</h2>
+      <p>Divide the patio area in square inches by the size of one paver, then add extra for cuts. The gravel and sand are area × depth, turned into cubic yards.</p>
+      <div class="worked-example">
+        <strong>Worked example (12 × 10 ft patio, 8 × 4 in pavers laid tight):</strong> 120 sq ft is 17,280 square inches. Divided by 32, that is 540 pavers, and 5% extra makes <strong>567 pavers</strong>. The base covers 13.33 × 11.33 ft and is 4 inches deep, which is 1.87 cubic yards, or 2.05 with 10% extra for compaction. The sand is 0.37 cubic yards.
+      </div>
+    <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+      <h2>How deep should the base be?</h2>
+      <p>The <a href="https://extension.oregonstate.edu/sites/extd8/files/documents/1/howtoinstallpavers.pdf" rel="noopener" target="_blank">same guide</a> calls for these layers. Add them up to get the digging depth, which the calculator does for you.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Depth</th></tr></thead>
+        <tbody>
+          <tr><td>Crushed gravel base, compacted</td><td>4 to 6 in</td></tr>
+          <tr><td>Bedding sand</td><td>1 in</td></tr>
+          <tr><td>Paver</td><td>Measure yours</td></tr>
+        </tbody>
+      </table>
+      <p>Go deeper on soft clay, or if cars will drive on it. The guide says to ask your supplier how much for your soil.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Building it dead level:</strong> Water needs to run off. The guide slopes the patio away from the house by 1 inch every 4 feet.</li>
+        <li><strong>Compacting all the gravel at once:</strong> Put it down in three thinner layers and run the plate compactor over each one.</li>
+        <li><strong>Skipping the edging:</strong> Without an edge restraint, pavers slowly spread apart.</li>
+        <li><strong>Buying the exact count:</strong> Add 5% for a simple shape, or 10% if you will be cutting a lot of pavers.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>What kind of gravel goes under pavers?</h3>
+      <p>Crushed rock with mixed sizes and sharp edges, such as 3/4-inch minus. The small pieces fill the gaps, so it packs hard. Smooth round gravel doesn't lock together that way.</p>
+      <h3>Why add extra gravel for compaction?</h3>
+      <p>Loose gravel shrinks when you pack it down. The 10% here is a rule of thumb, so change it if your supplier gives you a figure. To convert cubic yards to tons, use the <a href="gravel">gravel calculator</a>.</p>
+      <h3>Does this include sand for the joints?</h3>
+      <p>No. Joint sand is sold in bags with the coverage printed on the label, and it depends on how wide your gaps are.</p>
+      <p class="sources">Sources: base and sand depths, 8-inch digging margin, slope, layering, edging and the 5 to 10% extra from <a href="https://extension.oregonstate.edu/sites/extd8/files/documents/1/howtoinstallpavers.pdf" rel="noopener" target="_blank">10-Step Guide to Installing Pavers</a>, hosted by Oregon State University Extension. The compaction allowance is a rule of thumb, not from that source. Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Shovel, string and stakes (likely on hand).</strong> You need these to dig and to hold the slope. A long straight 2×4 levels the sand.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Plate compactor rental (rent, don't buy).</strong> A hand tamper works for a small path, but a patio base needs a machine. Your local tool rental shop will have one.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Paver edging and spikes.</strong> Keeps the outside row from drifting.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=paver+edging+with+spikes" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Joint sand.</strong> Swept into the gaps at the end to lock the pavers together.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=polymeric+paver+joint+sand" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>5. Rubber mallet.</strong> Settles a high paver without chipping it.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=rubber+mallet" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-calcs" aria-label="Calculators">
+      <a href="paint">Paint</a>
+      <a href="tile">Tile</a>
+      <a href="square-footage">Square footage</a>
+      <a href="mulch">Mulch</a>
+      <a href="gravel">Gravel</a>
+      <a href="topsoil">Topsoil</a>
+      <a href="sod">Sod</a>
+      <a href="concrete">Concrete</a>
+      <a href="fence">Fence</a>
+      <a href="deck">Deck</a>
+      <a href="paver">Paver</a>
+      <a href="retaining-wall">Retaining wall</a>
+    </nav>
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+        <a href="disclosure">Affiliate Disclosure</a>
+        <a href="privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="projects.js"></script>
+</body>
+</html>

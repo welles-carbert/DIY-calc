@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sod Calculator: Pallets and Rolls — DIY Project Calculators</title>
+  <meta name="description" content="Work out how many pallets or rolls of sod your lawn needs, with trimming waste included and driveways, beds and patios taken off." />
+  <link rel="canonical" href="https://diy-project-calculators.pages.dev/sod" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sod Calculator: Pallets and Rolls", "url": "https://diy-project-calculators.pages.dev/sod", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-calc="sod">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="./">All calculators</a>
+        <a href="how-to-measure">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Sod Calculator: Pallets and Rolls</h1>
+    <p class="lead">Enter your lawn size and what your farm sells to see pallets, rolls, and whether a few loose rolls would save you from buying a whole extra pallet.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in)</button>
+      <button type="button" id="btn-met">Metric (m / cm)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="p-shape">Area shape</label>
+            <select id="p-shape" data-k="shape">
+              <option value="rect">Rectangle or square</option>
+              <option value="circle">Circle</option>
+              <option value="area">I already know the area</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" data-shape="rect">
+          <div>
+            <label for="p-len">Length (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-len" data-k="len" data-u="len" value="50" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-wid">Width (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-wid" data-k="wid" data-u="len" value="40" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" data-shape="circle" style="display:none;">
+          <div>
+            <label for="p-diam">Diameter (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-diam" data-k="diam" data-u="len" value="30" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" data-shape="area" style="display:none;">
+          <div>
+            <label for="p-known">Total area (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="p-known" data-k="known" data-u="area" value="2000" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-skip">Area to skip: beds, patio, drive (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="p-skip" data-k="skip" data-u="area" value="0" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-extra">Extra for trimming (%)</label>
+            <input type="number" id="p-extra" data-k="extra" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-roll">One roll or slab covers (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="p-roll" data-k="roll" data-u="area" value="9" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-pallet">One pallet covers (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="p-pallet" data-k="pallet" data-u="area" value="450" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Sod to order:</div>
+        <div class="big-result" id="p-main">–</div>
+        <ul class="result-lines" id="p-lines"></ul>
+        <div class="result-warn" id="p-warn"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure a lawn for sod</h2>
+      <ol>
+        <li><strong>Split the lawn into shapes:</strong> Most yards are a few rectangles. The <a href="square-footage">square footage calculator</a> adds several shapes together, then you can type the total here.</li>
+        <li><strong>Measure what you are skipping:</strong> Beds, patios, sheds and the driveway all come off the total.</li>
+        <li><strong>Ask the farm two numbers:</strong> How many square feet one roll covers, and how many one pallet covers. Type them in, because they differ from farm to farm.</li>
+      </ol>
+
+      <h2>The math, with a 50 × 40 ft lawn</h2>
+      <p>Take the lawn area, subtract what you are skipping, add the trimming extra, then divide by the coverage of one roll or pallet and round up.</p>
+      <div class="worked-example">
+        <strong>Worked example (50 × 40 ft with 200 sq ft of beds):</strong> 2,000 − 200 = 1,800 sq ft. Add 10% for trimming and you order 1,980 sq ft. With 450 sq ft pallets that is 4.4, so <strong>5 pallets</strong>, or 4 pallets plus 20 loose rolls of 9 sq ft.
+      </div>
+    <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+      <h2>How much does a pallet or roll cover?</h2>
+      <p>It depends on the grass and the farm. <a href="https://triturfsod.com/blog/how-much-sod-do-i-need" rel="noopener" target="_blank">Tri-Turf Sod Farms</a> lists these sizes for its own sod, which are a fair starting point until you call yours:</p>
+      <table>
+        <thead><tr><th>Format</th><th>Covers</th></tr></thead>
+        <tbody>
+          <tr><td>Slab, 16 × 24 in</td><td>about 2.67 sq ft</td></tr>
+          <tr><td>Roll, 18 in × 6 ft</td><td>9 sq ft</td></tr>
+          <tr><td>Pallet, zoysia</td><td>450 sq ft</td></tr>
+          <tr><td>Pallet, bermuda</td><td>540 sq ft</td></tr>
+        </tbody>
+      </table>
+
+      <h2>How much extra to order</h2>
+      <p>The same farm suggests 5% for a simple rectangle, 10% for a yard with some curves and beds, and 10 to 15% for complicated shapes or slopes.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Forgetting to subtract:</strong> A driveway or patio left in the total can add a whole pallet you don't need.</li>
+        <li><strong>Ordering before the soil is ready:</strong> Sod is perishable. Have the ground graded and raked before it arrives, so it can go down right away.</li>
+        <li><strong>Putting the pallet in the wrong place:</strong> Tri-Turf puts a full pallet at 1,500 to 3,000 pounds. Choose a spot that can take the weight and is close to the work, because you won't be sliding it over.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is it better to round up to a full pallet?</h3>
+      <p>Ask whether the farm sells loose rolls. If it does, the calculator shows how many full pallets and loose rolls cover the same lawn.</p>
+      <h3>Do I need topsoil under sod?</h3>
+      <p>If the ground is hard, rocky or uneven, a layer of loose soil gives roots somewhere to go. The <a href="topsoil">topsoil calculator</a> turns your area and depth into cubic yards.</p>
+      <p class="sources">Sources: roll, slab and pallet coverage, waste percentages and pallet weight from <a href="https://triturfsod.com/blog/how-much-sod-do-i-need" rel="noopener" target="_blank">Tri-Turf Sod Farms</a>. These are one farm's figures, so confirm with yours. Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Garden rake and hose (likely on hand).</strong> You need smooth, loose soil before the sod arrives and water right after.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Sod or utility knife.</strong> Makes clean cuts around beds and curves without tearing the roots.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=sod+cutting+knife" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Lawn roller.</strong> Presses the roots against the soil. Many rental yards have one, which makes sense for a single day.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=lawn+roller" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Sprinkler with a hose timer.</strong> New sod dries out quickly, and a timer keeps watering going when you are out.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=sprinkler+hose+timer" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-calcs" aria-label="Calculators">
+      <a href="paint">Paint</a>
+      <a href="tile">Tile</a>
+      <a href="square-footage">Square footage</a>
+      <a href="mulch">Mulch</a>
+      <a href="gravel">Gravel</a>
+      <a href="topsoil">Topsoil</a>
+      <a href="sod">Sod</a>
+      <a href="concrete">Concrete</a>
+      <a href="fence">Fence</a>
+      <a href="deck">Deck</a>
+      <a href="paver">Paver</a>
+      <a href="retaining-wall">Retaining wall</a>
+    </nav>
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about">About</a>
+        <a href="contact">Contact</a>
+        <a href="disclosure">Affiliate Disclosure</a>
+        <a href="privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="projects.js"></script>
+</body>
+</html>
