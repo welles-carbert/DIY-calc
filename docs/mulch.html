@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mulch Calculator: Cubic Yards and Bags — DIY Project Calculators</title>
+  <meta name="description" content="Work out how much mulch you need for a bed or tree ring, in cubic yards and 2 or 3 cubic foot bags, with a check on safe mulch depth." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/mulch.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mulch Calculator: Cubic Yards and Bags", "url": "https://welles-carbert.github.io/DIY-calc/mulch.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-depth-warn="mulch" data-bag-word="bags">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="paint.html">Paint</a>
+        <a href="tile.html">Tile</a>
+        <a href="concrete.html">Concrete</a>
+        <a href="fence.html">Fence</a>
+        <a href="mulch.html" class="active">Mulch</a>
+        <a href="gravel.html">Gravel</a>
+        <a href="topsoil.html">Topsoil</a>
+        <a href="how-to-measure.html">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Mulch Calculator: Cubic Yards and Bags</h1>
+    <p class="lead">Enter your bed size and depth to see how much mulch to buy, in bulk cubic yards or in bags, with a warning if the layer is deep enough to hurt your plants.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in / yd³)</button>
+      <button type="button" id="btn-met">Metric (m / cm / m³)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="y-shape">Area shape</label>
+            <select id="y-shape">
+              <option value="rect">Rectangle or square</option>
+              <option value="circle">Circle (tree ring, round bed)</option>
+              <option value="area">I already know the area</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" id="row-rect">
+          <div>
+            <label for="y-len">Length (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-len" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-wid">Width (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-wid" value="12" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" id="row-circle" style="display:none;">
+          <div>
+            <label for="y-diam">Diameter (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-diam" value="6" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" id="row-area" style="display:none;">
+          <div>
+            <label for="y-area">Total area (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="y-area" value="100" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="y-depth">Depth (<span class="u-sm">inches</span>)</label>
+            <input type="number" id="y-depth" value="3" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-bag">Bag size (ft³, from the label)</label>
+            <select id="y-bag">
+              <option value="2" selected>2 ft³ bag (most common)</option>
+              <option value="3">3 ft³ bag</option>
+              <option value="1.5">1.5 ft³ bag</option>
+              <option value="1">1 ft³ bag</option>
+            </select>
+          </div>
+          <div>
+            <label for="y-extra">Extra for settling (%)</label>
+            <input type="number" id="y-extra" value="0" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Mulch to buy:</div>
+        <div class="big-result" id="y-out-main">–</div>
+        <div id="y-out-sub" style="font-weight:600;margin-bottom:0.75rem;"></div>
+        <div id="y-out-bags" style="padding-top:0.75rem;border-top:1px solid #e7e5e4;font-size:0.9rem;"></div>
+        <div id="y-warn" style="margin-top:0.5rem;font-size:0.85rem;color:#9a3412;"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure a mulch bed</h2>
+      <ol>
+        <li><strong>Rectangular beds:</strong> Measure the longest length and the average width in feet. For curved borders, measure the width in three spots and average them.</li>
+        <li><strong>Tree rings:</strong> Measure straight across the circle through the trunk. That is the diameter.</li>
+        <li><strong>Odd shapes:</strong> Split the bed into rectangles and circles, run each one, and add the results. The <a href="how-to-measure.html">measuring guide</a> shows how.</li>
+        <li><strong>Check the old layer first:</strong> Push a trowel down to see how much mulch is already there, and only buy enough to bring the total to your target depth.</li>
+      </ol>
+
+      <h2>The math, with a 10 × 12 ft bed</h2>
+      <p>Multiply length × width to get square feet, then multiply by the depth in inches divided by 12 to get cubic feet. Divide cubic feet by 27 for cubic yards, which is how bulk mulch is sold, or by the bag size on the label for a bag count. Always round bags up.</p>
+      <div class="worked-example">
+        <strong>Worked example (10 × 12 ft bed, 3 inches deep):</strong> 10 × 12 = 120 sq ft. 120 × (3 ÷ 12) = 30 cubic feet, which is <strong>1.11 cubic yards</strong>. In 2 ft³ bags: 30 ÷ 2 = <strong>15 bags</strong>.
+      </div>
+      <p>One cubic yard fills 13.5 bags of 2 ft³ or 9 bags of 3 ft³. That number is handy at the store when you are deciding between a bulk scoop and a pallet of bags.</p>
+      <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+      <div class="ad-spot"></div>
+
+      <h2>How deep should mulch be?</h2>
+      <p><a href="https://extension.psu.edu/mulching-landscape-trees" rel="noopener" target="_blank">Penn State Extension</a> recommends a layer of 2 to 4 inches of organic mulch and no more, and less on poorly drained soil. Finely textured or double-shredded mulch should go 1 to 2 inches deep because it lets less oxygen reach the roots. The calculator warns you outside that range.</p>
+      <table>
+        <thead><tr><th>Situation</th><th>Depth</th></tr></thead>
+        <tbody>
+          <tr><td>Bark nuggets, wood chips, hardwood bark</td><td>2 to 4 in</td></tr>
+          <tr><td>Fine or double-shredded mulch</td><td>1 to 2 in</td></tr>
+          <tr><td>Poorly drained soil</td><td>Toward the low end</td></tr>
+          <tr><td>Topping up last year's mulch</td><td>Only what brings the total back to 2 to 4 in</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Mulch volcanoes:</strong> Piling mulch against a tree trunk keeps the bark wet and invites rot, insects and rodents. Pull it back so the root flare shows, and spread it out toward the drip line instead.</li>
+        <li><strong>Stacking new on old every year:</strong> Adding a fresh layer over old mulch each season builds up the same overly deep layer as dumping it all at once. Rake and break up the old layer, and remove some if needed.</li>
+        <li><strong>Forgetting settling:</strong> Fresh, fluffy mulch settles after the first rain. If you want a full 3 inches after it settles, add 5 to 10% in the Extra box. That figure is a rule of thumb, not a standard.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Is bulk mulch or bagged mulch better?</h3>
+      <p>For the same material, the main difference is handling. Bulk is sold by the cubic yard and needs a truck bed, a trailer or a delivery. Bags are easy to carry and store. Compare the bag count above against the cubic yard figure at your local supplier's prices.</p>
+      <h3>When is the best time to mulch?</h3>
+      <p><a href="https://extension.psu.edu/mulching-landscape-trees" rel="noopener" target="_blank">Penn State Extension</a> says mulch can go down almost any time, but mid-spring, once the soil has warmed, is best for trees.</p>
+      <p class="sources">Sources: depth ranges, settling advice and volcano warning from <a href="https://extension.psu.edu/mulching-landscape-trees" rel="noopener" target="_blank">Penn State Extension</a>, "Mulching Landscape Trees". Bag-per-yard counts are plain math (27 ft³ per cubic yard). Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Garden rake and a tarp (free, likely on hand).</strong> A tarp next to the bed lets you dump a load and rake it out without scattering mulch across the lawn.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Wheelbarrow or garden cart.</strong> Moves bulk mulch from the driveway to the beds in a few big loads instead of dozens of bucket trips.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=garden+wheelbarrow+cart" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Bed edging (steel, aluminum or plastic).</strong> Holds mulch in place at the lawn line so rain and mowers don't pull it out.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=landscape+bed+edging" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Hand trowel or soil probe.</strong> Checks how deep the existing mulch is before you buy more.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=garden+hand+trowel" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="yard.js"></script>
+</body>
+</html>

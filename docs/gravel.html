@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gravel Calculator: Cubic Yards, Tons and Bags — DIY Project Calculators</title>
+  <meta name="description" content="Work out how much gravel or crushed stone you need for a path, patio base or driveway, in cubic yards, tons and bags, with an adjustable weight per yard." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/gravel.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gravel Calculator: Cubic Yards, Tons and Bags", "url": "https://welles-carbert.github.io/DIY-calc/gravel.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-depth-warn="" data-bag-word="bags">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="paint.html">Paint</a>
+        <a href="tile.html">Tile</a>
+        <a href="concrete.html">Concrete</a>
+        <a href="fence.html">Fence</a>
+        <a href="mulch.html">Mulch</a>
+        <a href="gravel.html" class="active">Gravel</a>
+        <a href="topsoil.html">Topsoil</a>
+        <a href="how-to-measure.html">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Gravel Calculator: Cubic Yards, Tons and Bags</h1>
+    <p class="lead">Enter the area and depth to see how much gravel to order, by the cubic yard, by the ton (how most yards sell it), or by the bag.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in / yd³)</button>
+      <button type="button" id="btn-met">Metric (m / cm / m³)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="y-shape">Area shape</label>
+            <select id="y-shape">
+              <option value="rect">Rectangle or square</option>
+              <option value="circle">Circle (tree ring, round bed)</option>
+              <option value="area">I already know the area</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row" id="row-rect">
+          <div>
+            <label for="y-len">Length (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-len" value="20" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-wid">Width (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-wid" value="3" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" id="row-circle" style="display:none;">
+          <div>
+            <label for="y-diam">Diameter (<span class="u-len">ft</span>)</label>
+            <input type="number" id="y-diam" value="6" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row" id="row-area" style="display:none;">
+          <div>
+            <label for="y-area">Total area (<span class="u-area">sq ft</span>)</label>
+            <input type="number" id="y-area" value="100" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="y-depth">Depth (<span class="u-sm">inches</span>)</label>
+            <input type="number" id="y-depth" value="3" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-bag">Bag size (ft³, from the label)</label>
+            <select id="y-bag">
+              <option value="0.5" selected>0.5 ft³ bag (common)</option>
+              <option value="0.25">0.25 ft³ bag</option>
+              <option value="1">1 ft³ bag</option>
+            </select>
+          </div>
+          <div>
+            <label for="y-extra">Extra for compaction (%)</label>
+            <input type="number" id="y-extra" value="0" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="y-density">Weight (tons per cubic yard)</label>
+            <input type="number" id="y-density" value="1.4" step="any" min="0.5" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Gravel to order:</div>
+        <div class="big-result" id="y-out-main">–</div>
+        <div id="y-out-sub" style="font-weight:600;margin-bottom:0.75rem;"></div>
+        <div id="y-out-bags" style="padding-top:0.75rem;border-top:1px solid #e7e5e4;font-size:0.9rem;"></div>
+        <div id="y-warn" style="margin-top:0.5rem;font-size:0.85rem;color:#9a3412;"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure for gravel</h2>
+      <ol>
+        <li><strong>Paths and pads:</strong> Measure length and width in feet. For a winding path, walk a tape along the center line for length and use the average width.</li>
+        <li><strong>Depth after compaction:</strong> Enter the finished depth you want. If you will run a plate compactor over it, add some extra in the Extra box, because loose stone packs down.</li>
+        <li><strong>Driveways and big jobs:</strong> Use the known-area option and enter the total square footage from a site plan or several measured rectangles.</li>
+      </ol>
+
+      <h2>The math, with a 20 × 3 ft path</h2>
+      <p>Area × depth (in inches ÷ 12) gives cubic feet. Divide by 27 for cubic yards. Multiply cubic yards by the weight per yard to get tons, which is how most stone yards price and load gravel. For bags, divide cubic feet by the bag size and round up.</p>
+      <div class="worked-example">
+        <strong>Worked example (20 × 3 ft path, 3 inches deep):</strong> 20 × 3 = 60 sq ft. 60 × (3 ÷ 12) = 15 cubic feet = <strong>0.56 cubic yards</strong>. At 1.4 tons per yard: 0.56 × 1.4 = <strong>0.78 tons</strong>. In 0.5 ft³ bags: 15 ÷ 0.5 = <strong>30 bags</strong>.
+      </div>
+      <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+      <div class="ad-spot"></div>
+
+      <h2>Why the weight per yard is a setting</h2>
+      <p>Gravel is sold by volume and by weight, and the two don't convert at one fixed number. The weight of a cubic yard depends on the rock type, the size of the stones, how much fine material is mixed in, and how wet it is. Supplier figures commonly fall around 1.25 to 1.6 tons per cubic yard. The calculator starts at 1.4. Ask your supplier for their figure for the exact product and put it in the box. That one number makes the ton estimate match what the truck actually carries.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Ordering by volume, paying by weight:</strong> If the yard quotes per ton, convert with their density, not a generic one.</li>
+        <li><strong>Skipping the base:</strong> Decorative stone laid straight onto soil sinks and mixes with dirt. Paths and patios usually need a compacted base layer under the top stone. Run the calculator once for each layer.</li>
+        <li><strong>Overloading a vehicle:</strong> Gravel is heavy. Check your truck or trailer's payload rating before loading, or arrange delivery.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How much does a ton of gravel cover?</h3>
+      <p>It depends on depth and the weight per yard. Put your depth in the calculator, then adjust the area until the result reads 1 ton. That gives the coverage for your exact product.</p>
+      <h3>Do I need landscape fabric under gravel?</h3>
+      <p>Many people use it under decorative stone to slow weeds and keep stone from sinking into soil. It does not need to be counted in the volume.</p>
+      <p class="sources">Sources: the 1.25 to 1.6 tons per cubic yard range is from published landscape supplier charts and varies by product; always use your supplier's figure. Volume and bag counts are plain math. Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Garden rake and a flat shovel (likely on hand).</strong> Spreads stone to an even depth.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Landscape fabric.</strong> Goes under decorative stone to slow weeds and keep stone out of the soil.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=landscape+fabric+weed+barrier" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Hand tamper.</strong> Packs the base layer on small paths and pads where a rented plate compactor is overkill.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=hand+tamper+landscaping" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Path or paver edging.</strong> Keeps gravel from spilling into the lawn.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=gravel+path+edging" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="yard.js"></script>
+</body>
+</html>
