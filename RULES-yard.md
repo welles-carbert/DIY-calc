@@ -19,7 +19,7 @@ Covers mulch.html, gravel.html, topsoil.html. All three share docs/yard.js.
 - 1 cubic yard = 27 / bag_ft3 bags (shown as a fact line).
 
 ## R4. Weight (gravel only)
-- tons = cubic yards x density (tons per cubic yard). Default 1.4; supplier figures run about 1.25-1.6, so it's an input.
+- tons = cubic yards x density (tons per cubic yard). Default 1.4 is a rule of thumb (Southwest Boulder & Stone: about 1.25 for most landscape rock), so it's an input.
 
 ## R5. Depth warnings (mulch only)
 - depth > 4 in: warn. Penn State Extension: 2-4 inches, more than 4 may harm roots.
