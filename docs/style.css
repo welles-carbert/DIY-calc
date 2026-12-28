@@ -1,4 +1,4 @@
-/* Plain system-font stylesheet for GitHub Pages static site (docs/) */
+/* Plain system-font stylesheet for the static site (docs/) */
 :root {
   --bg: #ffffff;
   --surface: #fafaf9;
@@ -199,8 +199,9 @@ select {
   letter-spacing: 0.1em;
 }
 
-.ad-spot:empty::before {
-  content: "Advertisement";
+/* No ads yet: empty spots stay hidden and appear by themselves once ad code is pasted in. */
+.ad-spot:empty {
+  display: none;
 }
 
 .meta {
