@@ -17,7 +17,7 @@ This file sits outside `docs/`, so it is not published.
 | Affiliate programs you join, named on disclosure.html | `EDIT` |
 | Affiliate links: each is a plain Amazon search link now. Swap for your tagged link after joining. Keep `rel="sponsored noopener"`. | `AFFILIATE LINK` |
 | Ad spots: empty `<div class="ad-spot">` boxes, hidden while empty. None on trust pages. Update the ads lines in privacy.html and disclosure.html when ads go on | `AD SPOT` |
-| Moving to another address: replace `https://diy-project-calculators.pages.dev` in every file in docs/, add the domain to the Cloudflare project, then add a Bulk Redirect (301) from the pages.dev address so rankings follow | `pages.dev` |
+| Moving to another address: run `sh tools/set-address.sh https://new-address`, add the domain to the Cloudflare project, then add a Bulk Redirect (301) from the pages.dev address so rankings follow | `pages.dev` |
 
 ## Sources used on the pages
 
