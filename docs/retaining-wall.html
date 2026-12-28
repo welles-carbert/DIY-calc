@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Retaining Wall Calculator: Blocks, Caps and Gravel — DIY Project Calculators</title>
+  <meta name="description" content="Work out the blocks, caps, base gravel and drainage stone for a block retaining wall, buried course included, with a warning when height calls for an engineer." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/retaining-wall.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Retaining Wall Calculator: Blocks, Caps and Gravel", "url": "https://welles-carbert.github.io/DIY-calc/retaining-wall.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-calc="wall">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="index.html">All calculators</a>
+        <a href="how-to-measure.html">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Retaining Wall Calculator: Blocks, Caps and Gravel</h1>
+    <p class="lead">Enter your wall length and height to get blocks, caps, base gravel and drainage stone. The buried first row is counted for you.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in)</button>
+      <button type="button" id="btn-met">Metric (m / cm)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div class="field-row">
+          <div>
+            <label for="p-len">Wall length (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-len" data-k="len" data-u="len" value="24" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-height">Height you will see (<span class="u-len">ft</span>)</label>
+            <input type="number" id="p-height" data-k="height" data-u="len" value="3" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-bh">Block height (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-bh" data-k="bh" data-u="sm" value="6" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-bw">Block width (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-bw" data-k="bw" data-u="sm" value="16" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-cap">Cap width (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-cap" data-k="cap" data-u="sm" value="16" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-buried">Buried courses</label>
+            <input type="number" id="p-buried" data-k="buried" value="1" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-extra">Extra blocks (%)</label>
+            <input type="number" id="p-extra" data-k="extra" value="10" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-trench">Trench width (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-trench" data-k="trench" data-u="sm" value="24" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-base">Base gravel depth (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-base" data-k="base" data-u="sm" value="6" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="field-row">
+          <div>
+            <label for="p-drain">Drainage stone depth behind wall (<span class="u-sm">in</span>)</label>
+            <input type="number" id="p-drain" data-k="drain" data-u="sm" value="12" step="any" min="0" inputmode="decimal" />
+          </div>
+          <div>
+            <label for="p-density">Stone weight (US tons per cubic yard)</label>
+            <input type="number" id="p-density" data-k="density" value="1.4" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Wall blocks to buy:</div>
+        <div class="big-result" id="p-main">–</div>
+        <ul class="result-lines" id="p-lines"></ul>
+        <div class="result-warn" id="p-warn"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure for a retaining wall</h2>
+      <ol>
+        <li><strong>Length:</strong> Lay a garden hose where the wall will go and measure along it, curves included.</li>
+        <li><strong>Height you will see:</strong> Measure from the finished ground in front to the top of the wall, without the caps.</li>
+        <li><strong>Block face:</strong> Take the height and width of the front face from the product page. Depth front to back doesn't change the count.</li>
+      </ol>
+
+      <h2>The math, with a 24 ft wall, 3 ft high</h2>
+      <p>Divide the height by the block height to get courses (rows), and add the buried one. Multiply by the blocks in each course, then add extra for cuts and breakage.</p>
+      <div class="worked-example">
+        <strong>Worked example (24 × 3 ft, 6 × 16 in blocks):</strong> 3 ft is 6 courses, plus 1 buried makes 7. Each course is 18 blocks, so 126, and 10% extra makes <strong>139 blocks</strong>. The base is 24 ft × 24 in × 6 in, or 0.89 cubic yards. The drainage stone is 12 inches deep behind the full 3.5 ft, or 3.11 cubic yards.
+      </div>
+    <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+      <h2>When a wall needs an engineer</h2>
+      <p><a href="https://nicolock.com/retaining-wall-calculator/" rel="noopener" target="_blank">Nicolock</a>, which makes wall block, says walls over 4 feet usually need an engineered design, a permit and reinforcement in the soil behind them. It measures that height from the bottom of the buried course, and some towns set the limit lower. The calculator warns you once the full height passes 4 feet. A slope, a driveway or a building above the wall adds load too, so ask about those at any height.</p>
+
+      <h2>Base and drainage</h2>
+      <p>Block makers publish their own numbers, and yours come first. <a href="https://www.allanblock.com/installation/residential-installation/basic-installation" rel="noopener" target="_blank">Allan Block</a> gives these:</p>
+      <table>
+        <thead><tr><th>Part</th><th>Under 4 ft</th><th>4 ft and up</th></tr></thead>
+        <tbody>
+          <tr><td>Trench width</td><td>18 in</td><td>24 in</td></tr>
+          <tr><td>Trench depth, before buried block</td><td>4 in</td><td>6 in</td></tr>
+          <tr><td>Buried block</td><td colspan="2">About 1 in for each foot of wall height</td></tr>
+          <tr><td>Stone behind the block</td><td colspan="2">12 in</td></tr>
+        </tbody>
+      </table>
+      <p>Nicolock buries one full course on a 6-inch base in a trench about 2 feet wide. The calculator starts from those numbers.</p>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Forgetting the buried course:</strong> On a 24 ft wall that is 18 blocks you won't see but still have to buy.</li>
+        <li><strong>Filling behind the wall with soil only:</strong> Water builds up and pushes the wall over. Clean, angular stone with no fine dust lets it drain.</li>
+        <li><strong>Rushing the first course:</strong> A small error at the bottom grows with every row, so level each block front to back and side to side.</li>
+        <li><strong>Lining up the joints:</strong> Allan Block offsets each vertical seam by at least a quarter of a block from the one below.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>Does this work for hollow blocks?</h3>
+      <p>Yes for the block count. Hollow blocks also need stone inside them, which is not included here, so ask your dealer how much per block.</p>
+      <h3>What isn't included?</h3>
+      <p>Drain pipe, filter fabric, cap adhesive, corner blocks and reinforcement grid. Reinforcement depends on your soil and what sits above the wall, so it comes from a design rather than a formula.</p>
+      <h3>How do I change the stone weight?</h3>
+      <p>1.4 US tons per cubic yard is a common estimate. Your supplier may quote a different one, and the <a href="gravel.html">gravel calculator</a> explains why it varies.</p>
+      <p class="sources">Sources: trench, base, buried block, drainage and seam offset from <a href="https://www.allanblock.com/installation/residential-installation/basic-installation" rel="noopener" target="_blank">Allan Block</a>; the 4-foot guideline, buried course, 6-inch base, 12-inch drainage zone and 10% extra from <a href="https://nicolock.com/retaining-wall-calculator/" rel="noopener" target="_blank">Nicolock</a>. Last checked December 2026.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. Shovel, string line and level (likely on hand).</strong> The longer the level, the better the first course comes out.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Plate compactor rental (rent, don't buy).</strong> Both the trench and the stone behind the wall need packing. Your local tool rental shop will have one.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. Perforated drain pipe.</strong> Carries water out from behind the wall. Allan Block requires it on reinforced walls, walls over 4 feet and poorly drained sites.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=perforated+drain+pipe+4+inch" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>4. Landscape fabric.</strong> Keeps soil from washing into the drainage stone.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=non+woven+drainage+landscape+fabric" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>5. Cap block adhesive.</strong> Holds the top row in place.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=retaining+wall+cap+adhesive" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-calcs" aria-label="Calculators">
+      <a href="paint.html">Paint</a>
+      <a href="tile.html">Tile</a>
+      <a href="square-footage.html">Square footage</a>
+      <a href="mulch.html">Mulch</a>
+      <a href="gravel.html">Gravel</a>
+      <a href="topsoil.html">Topsoil</a>
+      <a href="sod.html">Sod</a>
+      <a href="concrete.html">Concrete</a>
+      <a href="fence.html">Fence</a>
+      <a href="deck.html">Deck</a>
+      <a href="paver.html">Paver</a>
+      <a href="retaining-wall.html">Retaining wall</a>
+    </nav>
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="projects.js"></script>
+</body>
+</html>

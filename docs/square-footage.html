@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Square Footage Calculator: Rooms, Yards and Odd Shapes — DIY Project Calculators</title>
+  <meta name="description" content="Add up the square footage of a room, floor or yard in feet and inches. Combine rectangles, triangles and circles, and subtract what you are not covering." />
+  <link rel="canonical" href="https://welles-carbert.github.io/DIY-calc/square-footage.html" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Square Footage Calculator: Rooms, Yards and Odd Shapes", "url": "https://welles-carbert.github.io/DIY-calc/square-footage.html", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (runs in your browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body data-calc="sqft">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="index.html" class="brand">DIY Project Calculators</a>
+      <nav class="top-nav" aria-label="Main menu">
+        <a href="index.html">All calculators</a>
+        <a href="how-to-measure.html">How to measure</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Square Footage Calculator: Rooms, Yards and Odd Shapes</h1>
+    <p class="lead">Enter feet and inches for one shape or several. Add the pieces of an L-shaped room, subtract the kitchen island, and get one total.</p>
+
+    <div class="unit-toggle" role="group" aria-label="Unit system">
+      <button type="button" id="btn-imp" class="active">Imperial (ft / in)</button>
+      <button type="button" id="btn-met">Metric (m / cm)</button>
+    </div>
+
+    <div class="calc-grid">
+      <div class="panel">
+        <div id="shapes">
+          <div class="shape-row">
+            <div class="shape-picks">
+              <select class="s-op" aria-label="Add or subtract this shape"><option value="add">Add</option><option value="sub">Subtract</option></select>
+              <select class="s-shape" aria-label="Shape"><option value="rect">Rectangle</option><option value="tri">Triangle</option><option value="circle">Circle</option></select>
+              <button type="button" class="remove-shape">Remove</button>
+            </div>
+            <div class="a-side">
+              <span class="side-label a-label">Length</span>
+              <div class="ft-in">
+                <label><input type="number" class="a-ft" value="12" step="any" min="0" inputmode="decimal" /> <span class="u-len">ft</span></label>
+                <label class="in-part"><input type="number" class="a-in" value="" step="any" min="0" inputmode="decimal" /> in</label>
+              </div>
+            </div>
+            <div class="b-side">
+              <span class="side-label b-label">Width</span>
+              <div class="ft-in">
+                <label><input type="number" class="b-ft" value="10" step="any" min="0" inputmode="decimal" /> <span class="u-len">ft</span></label>
+                <label class="in-part"><input type="number" class="b-in" value="" step="any" min="0" inputmode="decimal" /> in</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" id="add-shape" class="btn-add">+ Add another shape</button>
+        <div class="field-row">
+          <div>
+            <label for="p-extra">Extra for cuts and waste (%)</label>
+            <input type="number" id="p-extra" data-k="extra" value="0" step="any" min="0" inputmode="decimal" />
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-results" aria-live="polite">
+        <div>Total area:</div>
+        <div class="big-result" id="p-main">–</div>
+        <ul class="result-lines" id="p-lines"></ul>
+        <div class="result-warn" id="p-warn"></div>
+      </div>
+    </div>
+
+    <!-- AD SPOT: paste ad code inside this div (between calculator and explainer). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+    <article>
+      <h2>How to measure square footage</h2>
+      <ol>
+        <li><strong>Sketch the space:</strong> A rough outline on paper is enough. Write each measurement on it as you go.</li>
+        <li><strong>Split it into simple shapes:</strong> An L-shaped room is two rectangles. A bay window is a rectangle and two triangles.</li>
+        <li><strong>Measure each piece:</strong> Take length and width at the floor for flooring, and at the ground for a yard.</li>
+        <li><strong>Subtract what you are not covering:</strong> Add another shape and set it to Subtract for an island, a closet or a pond.</li>
+      </ol>
+
+      <h2>The formulas</h2>
+      <table>
+        <thead><tr><th>Shape</th><th>Square feet</th></tr></thead>
+        <tbody>
+          <tr><td>Rectangle or square</td><td>length × width</td></tr>
+          <tr><td>Triangle</td><td>base × height ÷ 2</td></tr>
+          <tr><td>Circle</td><td>3.1416 × half the diameter × half the diameter</td></tr>
+        </tbody>
+      </table>
+      <div class="worked-example">
+        <strong>Worked example (L-shaped room):</strong> The main part is 12 × 10 ft, which is 120 sq ft. The nook is 6 ft × 4 ft 6 in, so 6 × 4.5 = 27 sq ft. Together that is <strong>147 sq ft</strong>, or 16.33 square yards.
+      </div>
+    <!-- AD SPOT: paste ad code inside this div (between explainer sections). Keep it between sections, never inside a calculator or next to a button. -->
+    <div class="ad-spot"></div>
+
+      <h2>Turning inches into decimals</h2>
+      <p>The boxes above take feet and inches, so you can skip this step here. On a phone calculator, divide the inches by 12 first. 4 ft 6 in is 4.5, not 4.6.</p>
+      <table>
+        <thead><tr><th>Inches</th><th>Feet</th><th>Inches</th><th>Feet</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>0.08</td><td>7</td><td>0.58</td></tr>
+          <tr><td>2</td><td>0.17</td><td>8</td><td>0.67</td></tr>
+          <tr><td>3</td><td>0.25</td><td>9</td><td>0.75</td></tr>
+          <tr><td>4</td><td>0.33</td><td>10</td><td>0.83</td></tr>
+          <tr><td>5</td><td>0.42</td><td>11</td><td>0.92</td></tr>
+          <tr><td>6</td><td>0.5</td><td>12</td><td>1</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Common mistakes</h2>
+      <ul>
+        <li><strong>Mixing units:</strong> Multiplying feet by inches gives a number that means nothing. Convert both sides to feet first.</li>
+        <li><strong>Counting a corner twice:</strong> When you split an L-shape, the two rectangles should touch but not overlap.</li>
+        <li><strong>Ordering the exact area:</strong> Flooring, tile and sod all lose some to cuts. Use the extra box, or the calculator made for that material.</li>
+      </ul>
+
+      <h2>Frequently asked questions</h2>
+      <h3>How do I get square yards?</h3>
+      <p>Divide square feet by 9, because a square yard is 3 ft × 3 ft. Carpet and some fabrics are often priced this way.</p>
+      <h3>How many square feet are in an acre?</h3>
+      <p>43,560. A 100 × 100 ft lot is 10,000 sq ft, or about 0.23 acres.</p>
+      <h3>Do I measure a wall the same way?</h3>
+      <p>Yes, with length × height. For painting, the <a href="paint.html">paint calculator</a> also takes off the doors and windows and works out the gallons.</p>
+
+      <h2>Now work out the material</h2>
+      <p>Going on the floor: <a href="tile.html">tile</a>. Going in the yard: <a href="sod.html">sod</a>, <a href="paver.html">pavers</a>, <a href="mulch.html">mulch</a> or <a href="gravel.html">gravel</a>. For tricky rooms, see the <a href="how-to-measure.html">measuring guide</a>.</p>
+      <p class="sources">The formulas are standard geometry. Conversions used: 9 sq ft per square yard, 10.7639 sq ft per square metre, 43,560 sq ft per acre.</p>
+    </article>
+
+    <section style="margin-top:2.5rem;">
+      <h2>What you'll need</h2>
+      <!-- AFFILIATE LINK DISCLOSURE BOX -->
+      <div class="disclosure-box">
+        <strong>Disclosure:</strong> Some links below may be affiliate links. If you buy through them, this site may earn a small commission at no extra cost to you. Free or on-hand options are listed first. <a href="disclosure.html">How this works</a>.
+      </div>
+      <ul class="tool-list">
+        <li class="tool-item">
+          <div><strong>1. A 25-foot tape measure (likely on hand).</strong> Enough for almost any room. Have someone hold the far end on long runs.</div>
+        </li>
+        <li class="tool-item">
+          <div><strong>2. Laser distance measure.</strong> Reads wall to wall across furniture, which helps when a room is full.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=laser+distance+measure" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+        <li class="tool-item">
+          <div><strong>3. 100-foot open-reel tape.</strong> Covers a yard in one pull instead of moving a short tape several times.</div>
+          <!-- AFFILIATE LINK: swap this store search link for your tagged affiliate link after joining the program. Keep rel="sponsored noopener". -->
+          <a class="btn-price" href="https://www.amazon.com/s?k=100+ft+open+reel+tape+measure" target="_blank" rel="sponsored noopener">Check current price</a>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav class="footer-calcs" aria-label="Calculators">
+      <a href="paint.html">Paint</a>
+      <a href="tile.html">Tile</a>
+      <a href="square-footage.html">Square footage</a>
+      <a href="mulch.html">Mulch</a>
+      <a href="gravel.html">Gravel</a>
+      <a href="topsoil.html">Topsoil</a>
+      <a href="sod.html">Sod</a>
+      <a href="concrete.html">Concrete</a>
+      <a href="fence.html">Fence</a>
+      <a href="deck.html">Deck</a>
+      <a href="paver.html">Paver</a>
+      <a href="retaining-wall.html">Retaining wall</a>
+    </nav>
+    <div class="footer-inner">
+      <div>DIY Project Calculators</div>
+      <div class="footer-links">
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="disclosure.html">Affiliate Disclosure</a>
+        <a href="privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+  <script src="projects.js"></script>
+</body>
+</html>
